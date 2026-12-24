@@ -31,7 +31,7 @@
   ],
   "ready": "Ready",
   "work": "In testing",
-  "start": "Started",
+  "start": "Started", "planned": "Planned",
   "open": "Open",
   "join": "Start a language",
   "how": "One sentence, from the ROM to the screen",
@@ -93,7 +93,7 @@
     "Next",
     [
      "Dreamstone Mysteries: translate the story of Cormoria",
-     "Odyssey and Emerald Legacy: read the texts and see what it takes"
+     "Ghost Grey, Odyssey and Emerald Legacy: read the texts and see what it takes"
     ]
    ],
    [
@@ -139,7 +139,7 @@
   ],
   "ready": "Fertig",
   "work": "Im Test",
-  "start": "Begonnen",
+  "start": "Begonnen", "planned": "Geplant",
   "open": "Frei",
   "join": "Sprache beginnen",
   "how": "Ein Satz, von der ROM bis auf den Bildschirm",
@@ -201,7 +201,7 @@
     "Danach",
     [
      "Dreamstone Mysteries: die Geschichte von Cormoria übersetzen",
-     "Odyssey und Emerald Legacy: Texte auslesen und sehen, was es braucht"
+     "Ghost Grey, Odyssey und Emerald Legacy: Texte auslesen und sehen, was es braucht"
     ]
    ],
    [

@@ -90,5 +90,28 @@
    {"url": "https://github.com/colonelsalt/Rocket-Edition", "en": "The original game", "de": "Zum Originalspiel"},
    {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
   ]
+ },
+ {
+  "id": "ghost-grey",
+  "name": "Pokémon Ghost Grey Version",
+  "short": "Ghost Grey",
+  "status": "planned",
+  "base": "FireRed",
+  "by": "Joey Zeed",
+  "image": "",
+  "en": {
+   "state": "Planned",
+   "text": "Kanto in the year 2049, told as a horror story, for mature players. A player from our community suggested it. Version 1.0.5 is the final one, so the texts will not change any more. First we find out how the game stores them.",
+   "alt": ""
+  },
+  "de": {
+   "state": "Geplant",
+   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Version 1.0.5 ist die letzte, die Texte ändern sich also nicht mehr. Zuerst finden wir heraus, wie das Spiel sie speichert.",
+   "alt": ""
+  },
+  "links": [
+   {"url": "https://www.hackdex.app/hack/pokemon-ghost-grey-version", "en": "The original game", "de": "Zum Originalspiel"},
+   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+  ]
  }
 ]

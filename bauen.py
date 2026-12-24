@@ -53,11 +53,12 @@ def hack(h, t, lang, up):
     d = h[lang]
     links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] == "ready" else "link", e(l["url"]), e(l[lang]))
                     for i, l in enumerate(h["links"]))
+    pic = '<img src="{}assets/{}" width="240" height="160" alt="{}">'.format(up, h["image"], e(d["alt"])) if h["image"] else '<div class="nopic" aria-hidden="true">{}</div>'.format(e(h["short"]))
     facts = "".join("<div><dt>{}</dt><dd>{}</dd></div>".format(e(a), e(b)) for a, b in (
         (t["base"], h["base"]), (t["by"], h["by"]), (t["language"], t["lang_de"])))
     return """
 <article class="hack {status}" id="{id}">
- <figure><img src="{up}assets/{img}" width="240" height="160" alt="{alt}"></figure>
+ <figure>{pic}</figure>
  <div class="body">
   <p class="state">{state}</p>
   <h3>{name}</h3>
@@ -65,7 +66,7 @@ def hack(h, t, lang, up):
   <dl>{facts}</dl>
   <p class="links">{links}</p>
  </div>
-</article>""".format(status=h["status"], id=h["id"], up=up, img=h["image"], alt=e(d["alt"]), state=e(d["state"]),
+</article>""".format(status=h["status"], id=h["id"], pic=pic, state=e(d["state"]),
                      name=e(h["name"]), text=live(e(d["text"])), facts=facts, links=links)
 
 
@@ -125,7 +126,7 @@ def page(lang):
 """.format(lang=lang, site=SITE, path="" if lang == "en" else "de/", up=up, home="./", other="de/" if lang == "en" else "../",
            olang="de" if lang == "en" else "en", oname="Deutsch" if lang == "en" else "English",
            ready="".join(hack(h, t, lang, up) for h in ready), work="".join(hack(h, t, lang, up) for h in work),
-           table=table(t, lang), steps=way(t, up), roadmap=roadmap(t), script=SCRIPT, **{k: e(v) for k, v in t.items() if isinstance(v, str) and k not in ("ready", "work")})
+           table=table(t, lang), steps=way(t, up), roadmap=roadmap(t), script=SCRIPT, **{k: e(v) for k, v in t.items() if isinstance(v, str) and k not in ("ready", "work", "planned")})
 
 
 def main():

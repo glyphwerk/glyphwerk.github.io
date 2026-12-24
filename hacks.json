@@ -95,22 +95,45 @@
   "id": "ghost-grey",
   "name": "Pokémon Ghost Grey Version",
   "short": "Ghost Grey",
-  "status": "planned",
+  "status": "work",
   "base": "FireRed",
   "by": "Joey Zeed",
-  "image": "",
+  "image": "ghost_grey.png",
   "en": {
-   "state": "Planned",
-   "text": "Kanto in the year 2049, told as a horror story, for mature players. A player from our community suggested it. Version 1.0.5 is the final one, so the texts will not change any more. First we find out how the game stores them.",
-   "alt": ""
+   "state": "Being translated",
+   "text": "Kanto in the year 2049, told as a horror story, for mature players. A player from our community suggested it. The first draft of the final version 1.0.5 is being written, then we read and play it.",
+   "alt": "Original title screen of Pokémon Ghost Grey Version"
   },
   "de": {
-   "state": "Geplant",
-   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Version 1.0.5 ist die letzte, die Texte ändern sich also nicht mehr. Zuerst finden wir heraus, wie das Spiel sie speichert.",
-   "alt": ""
+   "state": "Wird übersetzt",
+   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Die erste Rohfassung der letzten Version 1.0.5 entsteht gerade, danach wird gelesen und gespielt.",
+   "alt": "Originales Titelbild von Pokémon Ghost Grey Version"
   },
   "links": [
    {"url": "https://www.hackdex.app/hack/pokemon-ghost-grey-version", "en": "The original game", "de": "Zum Originalspiel"},
+   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+  ]
+ },
+ {
+  "id": "elysium",
+  "name": "Pokémon Elysium",
+  "short": "Elysium",
+  "status": "work",
+  "base": "FireRed",
+  "by": "Black Kaiser",
+  "image": "elysium.png",
+  "en": {
+   "state": "Being translated",
+   "text": "A girl from the island of Crysta wants to become Champion and runs into something much older. New regions, a lot of story and a lot of jokes, in two parts. We are translating both parts of version 2.5.",
+   "alt": "Original title screen of Pokémon Elysium"
+  },
+  "de": {
+   "state": "Wird übersetzt",
+   "text": "Ein Mädchen von der Insel Crysta will Champ werden und gerät an etwas viel Älteres. Neue Regionen, viel Handlung und viel Witz, verteilt auf zwei Teile. Wir übersetzen beide Teile der Version 2.5.",
+   "alt": "Originales Titelbild von Pokémon Elysium"
+  },
+  "links": [
+   {"url": "https://www.hackdex.app/hack/pokemon-elysium", "en": "The original game", "de": "Zum Originalspiel"},
    {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
   ]
  }

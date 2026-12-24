@@ -1,0 +1,93 @@
+[
+ {
+  "id": "unbound",
+  "name": "Pokémon Unbound",
+  "short": "Unbound",
+  "status": "ready",
+  "base": "FireRed",
+  "by": "Skeli",
+  "image": "unbound.png",
+  "en": {
+   "state": "Ready to play in German",
+   "text": "The whole story of Borrius, its missions, menus and signs in German. There are patches for Unbound 2.1.1.1 (v2.1.4) and 1.0.1 (v1.1.4).",
+   "alt": "Title screen of Pokémon Unbound in German"
+  },
+  "de": {
+   "state": "Auf Deutsch spielbar",
+   "text": "Die ganze Geschichte von Borrius, dazu Missionen, Menüs und Schilder auf Deutsch. Patches gibt es für Unbound 2.1.1.1 (v2.1.4) und 1.0.1 (v1.1.4).",
+   "alt": "Deutsches Titelbild von Pokémon Unbound"
+  },
+  "links": [
+   {"url": "https://patch.pokemonunboundde.studio/patcher/", "en": "Patch in the browser", "de": "Im Browser patchen"},
+   {"url": "https://patch.pokemonunboundde.studio/", "en": "Pictures and help (German)", "de": "Bilder und Hilfe"}
+  ]
+ },
+ {
+  "id": "radical-red",
+  "name": "Pokémon Radical Red",
+  "short": "Radical Red",
+  "status": "work",
+  "base": "FireRed",
+  "by": "soupercell, koala4",
+  "image": "radical_red.png",
+  "en": {
+   "state": "First German version, being tested",
+   "text": "All 12,780 texts have a first German version. Now we play it, shorten what does not fit and fix what sounds wrong. This is our own test build.",
+   "alt": "German title screen of our Radical Red test build"
+  },
+  "de": {
+   "state": "Erste deutsche Fassung, im Test",
+   "text": "Alle 12.780 Texte haben eine erste deutsche Fassung. Jetzt spielen wir sie durch, kürzen, was nicht passt, und bessern aus, was schief klingt. Das Bild zeigt unseren Teststand.",
+   "alt": "Deutsches Titelbild unseres Teststands von Radical Red"
+  },
+  "links": [
+   {"url": "https://discord.gg/f57UWx5xPc", "en": "Help testing on Discord", "de": "Auf Discord mittesten"}
+  ]
+ },
+ {
+  "id": "dreamstone-mysteries",
+  "name": "Pokémon Dreamstone Mysteries",
+  "short": "Dreamstone Mysteries",
+  "status": "start",
+  "base": "Emerald",
+  "by": "dsmyst",
+  "image": "dreamstone.png",
+  "en": {
+   "state": "Just started",
+   "text": "A new region called Cormoria with its own story. The author invites translations. Glyphwerk has read 28,666 texts from the public source code, the German version comes next.",
+   "alt": "Original title screen of Pokémon Dreamstone Mysteries"
+  },
+  "de": {
+   "state": "Gerade begonnen",
+   "text": "Eine neue Region namens Cormoria mit eigener Geschichte. Übersetzungen sind vom Autor ausdrücklich erwünscht. Glyphwerk hat 28.666 Texte aus dem öffentlichen Quellcode gelesen, als Nächstes kommt die deutsche Fassung.",
+   "alt": "Originales Titelbild von Pokémon Dreamstone Mysteries"
+  },
+  "links": [
+   {"url": "https://github.com/dsmyst/dreamstone-mysteries", "en": "The original game", "de": "Zum Originalspiel"},
+   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+  ]
+ },
+ {
+  "id": "rocket-edition",
+  "name": "Pokémon FireRed: Rocket Edition",
+  "short": "Rocket Edition",
+  "status": "start",
+  "base": "FireRed",
+  "by": "colonelsalt",
+  "image": "rocket.png",
+  "en": {
+   "state": "Just started",
+   "text": "Kanto from the other side: you join Team Rocket and steal your way up. We are preparing the German version.",
+   "alt": "Original title screen of Pokémon FireRed: Rocket Edition"
+  },
+  "de": {
+   "state": "Gerade begonnen",
+   "text": "Kanto von der anderen Seite: Du gehst zu Team Rocket und klaust dich nach oben. Wir bereiten die deutsche Fassung vor.",
+   "alt": "Originales Titelbild von Pokémon FireRed: Rocket Edition"
+  },
+  "links": [
+   {"url": "https://github.com/colonelsalt/Rocket-Edition", "en": "The original game", "de": "Zum Originalspiel"},
+   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+  ]
+ }
+]

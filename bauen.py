@@ -1,0 +1,110 @@
+"""Builds index.html (English) and de/index.html (German) from hacks.json and texts.json.
+
+python bauen.py          write both pages
+python bauen.py --check  exit 1 if the pages in the repository are out of date
+"""
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+HACKS = json.loads((ROOT / "hacks.json").read_text(encoding="utf-8"))
+TEXTS = json.loads((ROOT / "texts.json").read_text(encoding="utf-8"))
+SITE = "https://glyphwerk.github.io/"
+e = html.escape
+
+
+def hack(h, t, lang, up):
+    d = h[lang]
+    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] == "ready" else "link", e(l["url"]), e(l[lang]))
+                    for i, l in enumerate(h["links"]))
+    facts = "".join("<div><dt>{}</dt><dd>{}</dd></div>".format(e(a), e(b)) for a, b in (
+        (t["base"], h["base"]), (t["by"], h["by"]), (t["language"], t["lang_de"])))
+    return """
+<article class="hack {status}" id="{id}">
+ <figure><img src="{up}assets/{img}" width="240" height="160" alt="{alt}"></figure>
+ <div class="body">
+  <p class="state">{state}</p>
+  <h3>{name}</h3>
+  <p>{text}</p>
+  <dl>{facts}</dl>
+  <p class="links">{links}</p>
+ </div>
+</article>""".format(status=h["status"], id=h["id"], up=up, img=h["image"], alt=e(d["alt"]), state=e(d["state"]),
+                     name=e(h["name"]), text=e(d["text"]), facts=facts, links=links)
+
+
+def table(t, lang):
+    head = "".join('<th scope="col">{}</th>'.format(e(x)) for x in t["languages"])
+    rows = ""
+    for h in HACKS:
+        cells = '<td class="{}">{}</td>'.format(h["status"], e(t[h["status"]]))
+        cells += "".join('<td class="open">{}</td>'.format(e(t["open"])) for _ in t["languages"][1:])
+        rows += '<tr><th scope="row">{}</th>{}</tr>'.format(e(h["short"]), cells)
+    return '<div class="scroll" tabindex="0" role="region" aria-label="{}"><table><thead><tr><td></td>{}</tr></thead><tbody>{}</tbody></table></div>'.format(
+        e(t["table_title"]), head, rows)
+
+
+def page(lang):
+    t, up = TEXTS[lang], "" if lang == "en" else "../"
+    ready = [h for h in HACKS if h["status"] == "ready"]
+    work = [h for h in HACKS if h["status"] != "ready"]
+    steps = "".join("<li><h3>{}</h3><p>{}</p></li>".format(e(a), e(b)) for a, b in t["steps"])
+    return """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{site}{path}">
+<link rel="alternate" hreflang="en" href="{site}"><link rel="alternate" hreflang="de" href="{site}de/">
+<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{site}{path}"><meta property="og:image" content="{site}assets/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{up}style.css">
+</head>
+<body>
+<a class="skip" href="#hacks">{skip}</a>
+<header><div class="wrap bar">
+ <a class="brand" href="{home}"><img src="{up}assets/logo.svg" width="40" height="40" alt="">Glyphwerk</a>
+ <nav><a href="#hacks">{nav_hacks}</a><a href="#languages">{nav_lang}</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+ <div><h1>{h1}</h1><p>{lead}</p>
+ <p class="links"><a class="btn" href="#hacks">{cta}</a><a class="link" href="https://discord.gg/f57UWx5xPc">{discord}</a></p></div>
+ <figure class="pair"><div><img src="{up}assets/before.png" width="240" height="160" alt="{before_alt}"><figcaption>{before}</figcaption></div><div><img src="{up}assets/after.png" width="240" height="160" alt="{after_alt}"><figcaption>{after}</figcaption></div></figure>
+</div></section>
+<section id="hacks" class="wrap"><h2>{ready_h}</h2>{ready}
+<h2 class="next">{work_h}</h2><p class="note">{work_p}</p>{work}</section>
+<section id="languages" class="cream"><div class="wrap"><h2>{table_title}</h2><p>{table_p}</p>{table}
+<p class="links"><a class="btn" href="https://discord.gg/f57UWx5xPc">{join}</a></p></div></section>
+<section class="wrap how"><h2>{how}</h2><ol>{steps}</ol><p><a class="link" href="https://github.com/glyphwerk/glyphwerk">{tool}</a></p></section>
+</main>
+<footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
+</body>
+</html>
+""".format(lang=lang, site=SITE, path="" if lang == "en" else "de/", up=up, home="./", other="de/" if lang == "en" else "../",
+           olang="de" if lang == "en" else "en", oname="Deutsch" if lang == "en" else "English",
+           ready="".join(hack(h, t, lang, up) for h in ready), work="".join(hack(h, t, lang, up) for h in work),
+           table=table(t, lang), steps=steps, **{k: e(v) for k, v in t.items() if isinstance(v, str) and k not in ("ready", "work")})
+
+
+def main():
+    old = 0
+    for lang, path in (("en", ROOT / "index.html"), ("de", ROOT / "de" / "index.html")):
+        new = page(lang).encode("utf-8")
+        if "--check" in sys.argv:
+            if not path.exists() or path.read_bytes().replace(b"\r\n", b"\n") != new:
+                print("out of date:", path.name)
+                old = 1
+        else:
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(new)
+            print("written", path.relative_to(ROOT).as_posix(), len(new))
+    return old
+
+
+if __name__ == "__main__":
+    sys.exit(main())

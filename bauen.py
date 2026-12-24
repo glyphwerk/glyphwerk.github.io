@@ -15,6 +15,40 @@ SITE = "https://glyphwerk.github.io/"
 e = html.escape
 
 
+def live(text):
+    """{v1}/{v2}: version numbers, refreshed in the browser from the patch page. The number here is only the fallback."""
+    for key, number in (("v1", "v1.1.4"), ("v2", "v2.1.4")):
+        text = text.replace("{" + key + "}", '<a class="live" data-live="{}" href="https://patch.pokemonunboundde.studio/aktuell/{}x/">{}</a>'.format(key, key[1], number))
+    return text
+
+
+def way(t, up):
+    """The sentence on its way through the pipeline."""
+    out = ""
+    for i, (name, text, quote) in enumerate(t["steps"]):
+        extra = ""
+        if quote:
+            extra = '<blockquote lang="{}"{}>{}</blockquote>'.format("en" if i == 0 else "de", ' class="old"' if i == 1 else "", e(quote))
+        elif i == 3:
+            extra = '<div class="ruler" role="img" aria-label="{0}"><i></i><span>{0}</span></div>'.format(e(t["unit"]))
+        elif i == 5:
+            extra = '<img src="{}assets/example_game.png" width="240" height="160" loading="lazy" alt="{}">'.format(up, e(t["shot_alt"]))
+        out += "<li><h3>{}</h3><p>{}</p>{}</li>".format(e(name), e(text), extra)
+    return out
+
+
+def roadmap(t):
+    return "".join("<div><h3>{}</h3><ul>{}</ul></div>".format(e(a), "".join("<li>{}</li>".format(e(x)) for x in b)) for a, b in t["map"])
+
+
+SCRIPT = """<script>
+fetch('https://patch.pokemonunboundde.studio/patcher/release.json').then(r=>r.json()).then(d=>{
+ const v={v1:d.version,v2:'v'+d.port.version};
+ document.querySelectorAll('[data-live]').forEach(a=>{if(/^v[0-9.]+$/.test(v[a.dataset.live]))a.textContent=v[a.dataset.live]});
+}).catch(()=>{});
+</script>"""
+
+
 def hack(h, t, lang, up):
     d = h[lang]
     links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] == "ready" else "link", e(l["url"]), e(l[lang]))
@@ -32,7 +66,7 @@ def hack(h, t, lang, up):
   <p class="links">{links}</p>
  </div>
 </article>""".format(status=h["status"], id=h["id"], up=up, img=h["image"], alt=e(d["alt"]), state=e(d["state"]),
-                     name=e(h["name"]), text=e(d["text"]), facts=facts, links=links)
+                     name=e(h["name"]), text=live(e(d["text"])), facts=facts, links=links)
 
 
 def table(t, lang):
@@ -50,7 +84,6 @@ def page(lang):
     t, up = TEXTS[lang], "" if lang == "en" else "../"
     ready = [h for h in HACKS if h["status"] == "ready"]
     work = [h for h in HACKS if h["status"] != "ready"]
-    steps = "".join("<li><h3>{}</h3><p>{}</p></li>".format(e(a), e(b)) for a, b in t["steps"])
     return """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -68,7 +101,7 @@ def page(lang):
 <a class="skip" href="#hacks">{skip}</a>
 <header><div class="wrap bar">
  <a class="brand" href="{home}"><img src="{up}assets/logo.svg" width="40" height="40" alt="">Glyphwerk</a>
- <nav><a href="#hacks">{nav_hacks}</a><a href="#languages">{nav_lang}</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
+ <nav><a href="#hacks">{nav_hacks}</a><a href="#way">{nav_how}</a><a href="#roadmap">{nav_map}</a><a href="#languages">{nav_lang}</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -78,17 +111,21 @@ def page(lang):
 </div></section>
 <section id="hacks" class="wrap"><h2>{ready_h}</h2>{ready}
 <h2 class="next">{work_h}</h2><p class="note">{work_p}</p>{work}</section>
+<section id="way" class="way"><div class="wrap"><h2>{how}</h2><p class="note">{how_p}</p><ol>{steps}</ol></div></section>
+<section id="roadmap" class="wrap road"><h2>{map_h}</h2><p class="note">{map_p}</p><div class="cols">{roadmap}</div></section>
 <section id="languages" class="cream"><div class="wrap"><h2>{table_title}</h2><p>{table_p}</p>{table}
 <p class="links"><a class="btn" href="https://discord.gg/f57UWx5xPc">{join}</a></p></div></section>
-<section class="wrap how"><h2>{how}</h2><ol>{steps}</ol><p><a class="link" href="https://github.com/glyphwerk/glyphwerk">{tool}</a></p></section>
+<section class="wrap tool"><img src="{up}assets/logo.svg" width="120" height="120" alt=""><div><h2>{tool_h}</h2><p class="note">{tool_p}</p>
+<p class="links"><a class="btn" href="https://github.com/glyphwerk/glyphwerk">{tool}</a><a class="link" href="https://discord.gg/f57UWx5xPc">{tool2}</a></p></div></section>
 </main>
 <footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
+{script}
 </body>
 </html>
 """.format(lang=lang, site=SITE, path="" if lang == "en" else "de/", up=up, home="./", other="de/" if lang == "en" else "../",
            olang="de" if lang == "en" else "en", oname="Deutsch" if lang == "en" else "English",
            ready="".join(hack(h, t, lang, up) for h in ready), work="".join(hack(h, t, lang, up) for h in work),
-           table=table(t, lang), steps=steps, **{k: e(v) for k, v in t.items() if isinstance(v, str) and k not in ("ready", "work")})
+           table=table(t, lang), steps=way(t, up), roadmap=roadmap(t), script=SCRIPT, **{k: e(v) for k, v in t.items() if isinstance(v, str) and k not in ("ready", "work")})
 
 
 def main():

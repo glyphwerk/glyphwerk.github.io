@@ -9,12 +9,12 @@
   "image": "unbound.png",
   "en": {
    "state": "Ready to play in German",
-   "text": "The whole story of Borrius, its missions, menus and signs in German. There are patches for Unbound 2.1.1.1 (v2.1.4) and 1.0.1 (v1.1.4).",
+   "text": "The whole story of Borrius, its missions, menus and signs in German. Patches: {v2} for Unbound 2.1.1.1 and {v1} for Unbound 1.0.1.",
    "alt": "Title screen of Pokémon Unbound in German"
   },
   "de": {
    "state": "Auf Deutsch spielbar",
-   "text": "Die ganze Geschichte von Borrius, dazu Missionen, Menüs und Schilder auf Deutsch. Patches gibt es für Unbound 2.1.1.1 (v2.1.4) und 1.0.1 (v1.1.4).",
+   "text": "Die ganze Geschichte von Borrius, dazu Missionen, Menüs und Schilder auf Deutsch. Patches: {v2} für Unbound 2.1.1.1 und {v1} für Unbound 1.0.1.",
    "alt": "Deutsches Titelbild von Pokémon Unbound"
   },
   "links": [
@@ -41,6 +41,7 @@
    "alt": "Deutsches Titelbild unseres Teststands von Radical Red"
   },
   "links": [
+   {"url": "https://www.pokecommunity.com/threads/pokemon-radical-red-version-4-1-released-gen-9-dlc-pokemon-character-customization-now-available.437688/", "en": "The original game", "de": "Zum Originalspiel"},
    {"url": "https://discord.gg/f57UWx5xPc", "en": "Help testing on Discord", "de": "Auf Discord mittesten"}
   ]
  },
@@ -71,18 +72,18 @@
   "id": "rocket-edition",
   "name": "Pokémon FireRed: Rocket Edition",
   "short": "Rocket Edition",
-  "status": "start",
+  "status": "work",
   "base": "FireRed",
   "by": "colonelsalt",
   "image": "rocket.png",
   "en": {
-   "state": "Just started",
-   "text": "Kanto from the other side: you join Team Rocket and steal your way up. We are preparing the German version.",
+   "state": "First German version, being tested",
+   "text": "Kanto from the other side: you join Team Rocket and steal your way up. The first German version is translated and starts. The picture still shows the original.",
    "alt": "Original title screen of Pokémon FireRed: Rocket Edition"
   },
   "de": {
-   "state": "Gerade begonnen",
-   "text": "Kanto von der anderen Seite: Du gehst zu Team Rocket und klaust dich nach oben. Wir bereiten die deutsche Fassung vor.",
+   "state": "Erste deutsche Fassung, im Test",
+   "text": "Kanto von der anderen Seite: Du gehst zu Team Rocket und klaust dich nach oben. Die erste deutsche Fassung ist übersetzt und startet. Das Bild zeigt noch das Original.",
    "alt": "Originales Titelbild von Pokémon FireRed: Rocket Edition"
   },
   "links": [

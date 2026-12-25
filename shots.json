@@ -31,6 +31,38 @@
    "en": "Even the lettering in the area picture is German"
   }
  ],
+ "radical-red": [
+  {
+   "image": "radical-red_museum.png",
+   "de": "Vor dem Museum in Marmoria City",
+   "en": "In front of the museum in Pewter City"
+  },
+  {
+   "image": "radical-red_arena.png",
+   "de": "In der Arena von Marmoria",
+   "en": "Inside the Pewter gym"
+  },
+  {
+   "image": "radical-red_nest.png",
+   "de": "Ein Raid-Nest auf Route 4",
+   "en": "A raid den on Route 4"
+  },
+  {
+   "image": "radical-red_team.png",
+   "de": "Teamwahl für den Raid",
+   "en": "Choosing a team for the raid"
+  },
+  {
+   "image": "radical-red_geruecht.png",
+   "de": "Gerüchte im Mondberg",
+   "en": "Rumours inside Mt. Moon"
+  },
+  {
+   "image": "radical-red_rocket.png",
+   "de": "Team Rocket ist auch schon da",
+   "en": "Team Rocket got there first"
+  }
+ ],
  "dreamstone-mysteries": [
   {
    "image": "dreamstone-mysteries_gasthain.png",

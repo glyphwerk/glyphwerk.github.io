@@ -7,8 +7,8 @@ Live at https://glyphwerk.github.io/ (English) and https://glyphwerk.github.io/d
 ## Change something
 
 1. Edit `hacks.json` (one entry per hack) or `texts.json` (everything else, English and German).
-2. Run `python bauen.py`. It writes `index.html` and `de/index.html`.
-3. Commit the JSON files together with both pages. `python bauen.py --check` tells you if a page is out of date.
+2. Run `python bauen.py`. It writes the overview, one page per hack, `robots.txt` and `sitemap.xml`.
+3. Commit the JSON files together with the pages. `python bauen.py --check` tells you if a page is out of date.
 
 A new hack needs its title screen as a 960 x 640 PNG in `assets/`, taken from the running game.
 

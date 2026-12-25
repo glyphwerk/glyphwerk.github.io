@@ -10,16 +10,36 @@
   "en": {
    "state": "Ready to play in German",
    "text": "The whole story of Borrius, its missions, menus and signs in German. Patches: {v2} for Unbound 2.1.1.1 and {v1} for Unbound 1.0.1.",
-   "alt": "Title screen of Pokémon Unbound in German"
+   "alt": "Title screen of Pokémon Unbound in German",
+   "q": "Is there a German version of Pokémon Unbound?",
+   "more": [
+    "Yes, and it is finished. The whole story of Borrius is playable in German, with missions, menus, battle texts and the signs on the buildings.",
+    "Characters address you correctly as a boy or a girl, and the naming screen has Ä, Ö, Ü and ß. Places and characters can be switched back to English in the options.",
+    "You need your own ROM. The patcher runs in your browser, on phones too, and your file never leaves your device."
+   ]
   },
   "de": {
    "state": "Auf Deutsch spielbar",
    "text": "Die ganze Geschichte von Borrius, dazu Missionen, Menüs und Schilder auf Deutsch. Patches: {v2} für Unbound 2.1.1.1 und {v1} für Unbound 1.0.1.",
-   "alt": "Deutsches Titelbild von Pokémon Unbound"
+   "alt": "Deutsches Titelbild von Pokémon Unbound",
+   "q": "Gibt es Pokémon Unbound auf Deutsch?",
+   "more": [
+    "Ja, und es ist fertig. Du kannst die ganze Geschichte von Borrius auf Deutsch spielen, mit Missionen, Menüs, Kampftexten und Schildern an den Häusern.",
+    "Die Figuren sprechen dich richtig als Jungen oder Mädchen an, und im Namensfeld gibt es Ä, Ö, Ü und ß. Ortsnamen und Figuren kannst du in den Optionen auf Englisch umstellen.",
+    "Du brauchst eine eigene ROM. Der Patch läuft im Browser, auch am Handy, und deine Datei verlässt dein Gerät nicht."
+   ]
   },
   "links": [
-   {"url": "https://patch.pokemonunboundde.studio/patcher/", "en": "Patch in the browser", "de": "Im Browser patchen"},
-   {"url": "https://patch.pokemonunboundde.studio/", "en": "Pictures and help (German)", "de": "Bilder und Hilfe"}
+   {
+    "url": "https://patch.pokemonunboundde.studio/patcher/",
+    "en": "Patch in the browser",
+    "de": "Im Browser patchen"
+   },
+   {
+    "url": "https://patch.pokemonunboundde.studio/",
+    "en": "Pictures and help (German)",
+    "de": "Bilder und Hilfe"
+   }
   ]
  },
  {
@@ -31,41 +51,77 @@
   "by": "soupercell, koala4",
   "image": "radical_red.png",
   "en": {
-   "state": "First German version, being tested",
-   "text": "All 12,780 texts have a first German version. Now we play it, shorten what does not fit and fix what sounds wrong. This is our own test build.",
-   "alt": "German title screen of our Radical Red test build"
+   "state": "German version being tested",
+   "text": "Kanto made hard, with Pokémon up to generation nine. All texts are translated. Now we play it through and fix what sounds wrong. The picture shows our test build.",
+   "alt": "German title screen of our Radical Red test build",
+   "q": "Is there a German version of Pokémon Radical Red?",
+   "more": [
+    "Not for download yet, but it is on its way. Version 4.1 is fully translated: 12,780 texts, plus moves, abilities and items with their official German names.",
+    "On 25 December 2026 we started all 742 trainer battles once and none of them crashed. We have not played it to the credits yet. The patch comes out after that."
+   ]
   },
   "de": {
-   "state": "Erste deutsche Fassung, im Test",
-   "text": "Alle 12.780 Texte haben eine erste deutsche Fassung. Jetzt spielen wir sie durch, kürzen, was nicht passt, und bessern aus, was schief klingt. Das Bild zeigt unseren Teststand.",
-   "alt": "Deutsches Titelbild unseres Teststands von Radical Red"
+   "state": "Deutsche Fassung im Test",
+   "text": "Kanto in schwer, mit Pokémon bis zur neunten Generation. Alle Texte sind übersetzt, jetzt spielen wir die Fassung durch und bessern aus, was schief klingt. Das Bild zeigt unseren Teststand.",
+   "alt": "Deutsches Titelbild unseres Teststands von Radical Red",
+   "q": "Gibt es Pokémon Radical Red auf Deutsch?",
+   "more": [
+    "Noch nicht zum Herunterladen, aber es ist in Arbeit. Version 4.1 ist komplett übersetzt: 12.780 Texte, dazu Attacken, Fähigkeiten und Items mit ihren offiziellen deutschen Namen.",
+    "Am 25. Dezember 2026 haben wir alle 742 Trainerkämpfe einmal starten lassen, keiner ist abgestürzt. Bis zum Abspann gespielt haben wir es noch nicht. Erst danach geht der Patch raus."
+   ]
   },
   "links": [
-   {"url": "https://www.pokecommunity.com/threads/pokemon-radical-red-version-4-1-released-gen-9-dlc-pokemon-character-customization-now-available.437688/", "en": "The original game", "de": "Zum Originalspiel"},
-   {"url": "https://discord.gg/f57UWx5xPc", "en": "Help testing on Discord", "de": "Auf Discord mittesten"}
+   {
+    "url": "https://www.pokecommunity.com/threads/pokemon-radical-red-version-4-1-released-gen-9-dlc-pokemon-character-customization-now-available.437688/",
+    "en": "The original game",
+    "de": "Zum Originalspiel"
+   },
+   {
+    "url": "https://discord.gg/f57UWx5xPc",
+    "en": "Help testing on Discord",
+    "de": "Auf Discord mittesten"
+   }
   ]
  },
  {
   "id": "dreamstone-mysteries",
   "name": "Pokémon Dreamstone Mysteries",
   "short": "Dreamstone Mysteries",
-  "status": "start",
+  "status": "work",
   "base": "Emerald",
   "by": "dsmyst",
-  "image": "dreamstone.png",
+  "image": "dreamstone_de.png",
   "en": {
-   "state": "Just started",
-   "text": "A new region called Cormoria with its own story. The author invites translations. Glyphwerk has read 28,666 texts from the public source code, the German version comes next.",
-   "alt": "Original title screen of Pokémon Dreamstone Mysteries"
+   "state": "First German version, being tested",
+   "text": "A new region called Cormoria with its own story. The author invites translations. The first German version runs and we are playing it now.",
+   "alt": "German title screen of our test build of Pokémon Dreamstone Mysteries",
+   "q": "Is there a German version of Pokémon Dreamstone Mysteries?",
+   "more": [
+    "Not for download yet. A first German version exists since 25 December 2026, and we have played the first places.",
+    "Dreamstone Mysteries is based on Emerald and has open source code. So we translate the source texts directly and build the game from them."
+   ]
   },
   "de": {
-   "state": "Gerade begonnen",
-   "text": "Eine neue Region namens Cormoria mit eigener Geschichte. Übersetzungen sind vom Autor ausdrücklich erwünscht. Glyphwerk hat 28.666 Texte aus dem öffentlichen Quellcode gelesen, als Nächstes kommt die deutsche Fassung.",
-   "alt": "Originales Titelbild von Pokémon Dreamstone Mysteries"
+   "state": "Erste deutsche Fassung, im Test",
+   "text": "Eine neue Region namens Cormoria mit eigener Geschichte. Übersetzungen sind vom Autor ausdrücklich erwünscht. Die erste deutsche Fassung läuft, wir spielen sie gerade.",
+   "alt": "Deutsches Titelbild unseres Teststands von Pokémon Dreamstone Mysteries",
+   "q": "Gibt es Pokémon Dreamstone Mysteries auf Deutsch?",
+   "more": [
+    "Noch nicht zum Herunterladen. Eine erste deutsche Fassung gibt es seit dem 25. Dezember 2026, die ersten Orte haben wir gespielt.",
+    "Dreamstone Mysteries baut auf Smaragd auf und hat einen offenen Quellcode. Deshalb übersetzen wir hier direkt in den Quelltexten und bauen das Spiel daraus."
+   ]
   },
   "links": [
-   {"url": "https://github.com/dsmyst/dreamstone-mysteries", "en": "The original game", "de": "Zum Originalspiel"},
-   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+   {
+    "url": "https://github.com/dsmyst/dreamstone-mysteries",
+    "en": "The original game",
+    "de": "Zum Originalspiel"
+   },
+   {
+    "url": "https://discord.gg/f57UWx5xPc",
+    "en": "Join in on Discord",
+    "de": "Auf Discord mitmachen"
+   }
   ]
  },
  {
@@ -79,16 +135,34 @@
   "en": {
    "state": "First German version, being tested",
    "text": "Kanto from the other side: you join Team Rocket and steal your way up. The first German version is translated and starts. The picture still shows the original.",
-   "alt": "Original title screen of Pokémon FireRed: Rocket Edition"
+   "alt": "Original title screen of Pokémon FireRed: Rocket Edition",
+   "q": "Is there a German version of Pokémon Rocket Edition?",
+   "more": [
+    "Not for download yet. The first German version is translated and starts, but we still have to play it from start to finish.",
+    "Team Rocket talks differently from a well-behaved trainer, so tone gets extra attention here."
+   ]
   },
   "de": {
    "state": "Erste deutsche Fassung, im Test",
    "text": "Kanto von der anderen Seite: Du gehst zu Team Rocket und klaust dich nach oben. Die erste deutsche Fassung ist übersetzt und startet. Das Bild zeigt noch das Original.",
-   "alt": "Originales Titelbild von Pokémon FireRed: Rocket Edition"
+   "alt": "Originales Titelbild von Pokémon FireRed: Rocket Edition",
+   "q": "Gibt es Pokémon Rocket Edition auf Deutsch?",
+   "more": [
+    "Noch nicht zum Herunterladen. Die erste deutsche Fassung ist übersetzt und startet, wir müssen sie noch von vorn bis hinten spielen.",
+    "Team Rocket redet anders als ein braver Trainer. Darum lesen wir hier besonders auf den Ton."
+   ]
   },
   "links": [
-   {"url": "https://github.com/colonelsalt/Rocket-Edition", "en": "The original game", "de": "Zum Originalspiel"},
-   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+   {
+    "url": "https://github.com/colonelsalt/Rocket-Edition",
+    "en": "The original game",
+    "de": "Zum Originalspiel"
+   },
+   {
+    "url": "https://discord.gg/f57UWx5xPc",
+    "en": "Join in on Discord",
+    "de": "Auf Discord mitmachen"
+   }
   ]
  },
  {
@@ -98,20 +172,38 @@
   "status": "work",
   "base": "FireRed",
   "by": "Joey Zeed",
-  "image": "ghost_grey.png",
+  "image": "ghost_grey_de.png",
   "en": {
-   "state": "Being translated",
-   "text": "Kanto in the year 2049, told as a horror story, for mature players. A player from our community suggested it. The first draft of the final version 1.0.5 is being written, then we read and play it.",
-   "alt": "Original title screen of Pokémon Ghost Grey Version"
+   "state": "First German version, being tested",
+   "text": "Kanto in the year 2049, told as a horror story, for mature players. A player from our community suggested it. The first German version of 1.0.5 has been read and is being played.",
+   "alt": "German title screen of our test build of Pokémon Ghost Grey Version",
+   "q": "Is there a German version of Pokémon Ghost Grey?",
+   "more": [
+    "Not for download yet. The story is fully translated, and our test build has been played up to the first badge.",
+    "Ghost Grey lives off its mood. The texts are not translated word for word, but so that they are creepy in German."
+   ]
   },
   "de": {
-   "state": "Wird übersetzt",
-   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Die erste Rohfassung der letzten Version 1.0.5 entsteht gerade, danach wird gelesen und gespielt.",
-   "alt": "Originales Titelbild von Pokémon Ghost Grey Version"
+   "state": "Erste deutsche Fassung, im Test",
+   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Die erste deutsche Fassung der Version 1.0.5 ist gelesen und wird gespielt.",
+   "alt": "Deutsches Titelbild unseres Teststands von Pokémon Ghost Grey Version",
+   "q": "Gibt es Pokémon Ghost Grey auf Deutsch?",
+   "more": [
+    "Noch nicht zum Herunterladen. Die Geschichte ist komplett übersetzt, und unser Teststand ist bis zum ersten Orden gespielt.",
+    "Ghost Grey lebt von seiner Stimmung. Die Texte sind deshalb nicht Wort für Wort übersetzt, sondern so, dass sie auf Deutsch gruselig sind."
+   ]
   },
   "links": [
-   {"url": "https://www.hackdex.app/hack/pokemon-ghost-grey-version", "en": "The original game", "de": "Zum Originalspiel"},
-   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+   {
+    "url": "https://www.hackdex.app/hack/pokemon-ghost-grey-version",
+    "en": "The original game",
+    "de": "Zum Originalspiel"
+   },
+   {
+    "url": "https://discord.gg/f57UWx5xPc",
+    "en": "Join in on Discord",
+    "de": "Auf Discord mitmachen"
+   }
   ]
  },
  {
@@ -121,20 +213,38 @@
   "status": "work",
   "base": "FireRed",
   "by": "Black Kaiser",
-  "image": "elysium.png",
+  "image": "elysium_de.png",
   "en": {
-   "state": "Being translated",
-   "text": "A girl from the island of Crysta wants to become Champion and runs into something much older. New regions, a lot of story and a lot of jokes, in two parts. We are translating both parts of version 2.5.",
-   "alt": "Original title screen of Pokémon Elysium"
+   "state": "First draft done, being revised",
+   "text": "A girl from the island of Crysta wants to become Champion and runs into something much older. New regions, a lot of story and a lot of jokes, in two parts. Both parts of version 2.5 have a first German draft, now we work on tone and jokes.",
+   "alt": "German title screen of our test build of Pokémon Elysium",
+   "q": "Is there a German version of Pokémon Elysium?",
+   "more": [
+    "Not for download yet. Both parts have a first draft, about 17,000 texts together. We have started playing part A.",
+    "Elysium is full of puns and references. Most of them cannot be translated, they have to be invented again in German. That takes time."
+   ]
   },
   "de": {
-   "state": "Wird übersetzt",
-   "text": "Ein Mädchen von der Insel Crysta will Champ werden und gerät an etwas viel Älteres. Neue Regionen, viel Handlung und viel Witz, verteilt auf zwei Teile. Wir übersetzen beide Teile der Version 2.5.",
-   "alt": "Originales Titelbild von Pokémon Elysium"
+   "state": "Rohfassung fertig, wird überarbeitet",
+   "text": "Ein Mädchen von der Insel Crysta will Champ werden und gerät an etwas viel Älteres. Neue Regionen, viel Handlung und viel Witz, verteilt auf zwei Teile. Beide Teile der Version 2.5 sind roh übersetzt, jetzt feilen wir an Ton und Witzen.",
+   "alt": "Deutsches Titelbild unseres Teststands von Pokémon Elysium",
+   "q": "Gibt es Pokémon Elysium auf Deutsch?",
+   "more": [
+    "Noch nicht zum Herunterladen. Beide Teile sind roh übersetzt, zusammen rund 17.000 Texte. Teil A ist angespielt.",
+    "Elysium steckt voller Wortspiele und Anspielungen. Die kann man selten übersetzen, man muss sie auf Deutsch neu erfinden. Das dauert."
+   ]
   },
   "links": [
-   {"url": "https://www.hackdex.app/hack/pokemon-elysium", "en": "The original game", "de": "Zum Originalspiel"},
-   {"url": "https://discord.gg/f57UWx5xPc", "en": "Join in on Discord", "de": "Auf Discord mitmachen"}
+   {
+    "url": "https://www.hackdex.app/hack/pokemon-elysium",
+    "en": "The original game",
+    "de": "Zum Originalspiel"
+   },
+   {
+    "url": "https://discord.gg/f57UWx5xPc",
+    "en": "Join in on Discord",
+    "de": "Auf Discord mitmachen"
+   }
   ]
  }
 ]

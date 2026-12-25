@@ -1,6 +1,6 @@
 """Builds index.html (English) and de/index.html (German) from hacks.json and texts.json.
 
-python bauen.py          write both pages
+python bauen.py          write all pages, robots.txt and sitemap.xml
 python bauen.py --check  exit 1 if the pages in the repository are out of date
 """
 import html
@@ -61,7 +61,7 @@ def hack(h, t, lang, up):
  <figure>{pic}</figure>
  <div class="body">
   <p class="state">{state}</p>
-  <h3>{name}</h3>
+  <h3><a href="{id}/">{name}</a></h3>
   <p>{text}</p>
   <dl>{facts}</dl>
   <p class="links">{links}</p>
@@ -129,13 +129,84 @@ def page(lang):
            table=table(t, lang), steps=way(t, up), roadmap=roadmap(t), script=SCRIPT, **{k: e(v) for k, v in t.items() if isinstance(v, str) and k not in ("ready", "work", "planned")})
 
 
+UI = {"de": ("Alle Hacks", "{} auf Deutsch | Glyphwerk", "Stand", "Basis", "Original von", "Weitere Hacks auf Deutsch"),
+      "en": ("All hacks", "{} in German | Glyphwerk", "Status", "Based on", "Original by", "More hacks in German")}
+
+
+def hack_page(h, lang):
+    """One page per hack, so that people who search for "<hack> German" find an honest answer."""
+    d, t, ui, up = h[lang], TEXTS[lang], UI[lang], "../" if lang == "en" else "../../"
+    path = "{}{}/".format("" if lang == "en" else "de/", h["id"])
+    title, desc = ui[1].format(h["name"]), " ".join((d["state"] + ".", d["more"][0]))[:300]
+    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] == "ready" else "link", e(l["url"]), e(l[lang])) for i, l in enumerate(h["links"]))
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+        {"@type": "Question", "name": d["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join(d["more"])}}]}
+    return """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{site}{path}">
+<link rel="alternate" hreflang="en" href="{site}{id}/"><link rel="alternate" hreflang="de" href="{site}de/{id}/">
+<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{site}{path}"><meta property="og:image" content="{site}assets/{image}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{up}style.css">
+<script type="application/ld+json">{data}</script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="../"><img src="{up}assets/logo.svg" width="40" height="40" alt="">Glyphwerk</a>
+ <nav><a href="../#hacks">{all}</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
+</div></header>
+<main class="wrap single">
+<article class="hack {status}">
+ <figure><img src="{up}assets/{image}" width="960" height="640" alt="{alt}"></figure>
+ <div class="body">
+  <p class="state">{state}</p>
+  <h1>{name}</h1>
+  <p>{text}</p>
+  <dl><div><dt>{l_base}</dt><dd>{base}</dd></div><div><dt>{l_by}</dt><dd>{by}</dd></div></dl>
+  <p class="links">{links}</p>
+ </div>
+</article>
+<section class="answer"><h2>{q}</h2>{more}</section>
+<nav class="others" aria-label="{l_more}"><h2>{l_more}</h2><ul>{others}</ul></nav>
+</main>
+<footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
+{script}
+</body>
+</html>
+""".format(lang=lang, title=e(title), desc=e(desc), site=SITE, path=path, id=h["id"], up=up, image=h["image"], alt=e(d["alt"]),
+           data=json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"), all=e(ui[0]), other="{}{}{}/".format(up, "de/" if lang == "en" else "", h["id"]),
+           olang="de" if lang == "en" else "en", oname="Deutsch" if lang == "en" else "English", status=h["status"], state=e(d["state"]),
+           name=e(h["name"]), text=live(e(d["text"])), l_base=e(ui[3]), base=e(h["base"]), l_by=e(ui[4]), by=e(h["by"]), links=links,
+           q=e(d["q"]), more="".join("<p>{}</p>".format(e(x)) for x in d["more"]), l_more=e(ui[5]),
+           others="".join('<li><a href="../{}/">{}</a> <span>{}</span></li>'.format(o["id"], e(o["short"]), e(o[lang]["state"])) for o in HACKS if o is not h),
+           legal=e(t["legal"]), ai=e(t["ai"]), script=SCRIPT if h["status"] == "ready" else "")
+
+
+def outputs():
+    yield ROOT / "index.html", page("en")
+    yield ROOT / "de" / "index.html", page("de")
+    urls = ["", "de/"]
+    for h in HACKS:
+        yield ROOT / h["id"] / "index.html", hack_page(h, "en")
+        yield ROOT / "de" / h["id"] / "index.html", hack_page(h, "de")
+        urls += [h["id"] + "/", "de/" + h["id"] + "/"]
+    yield ROOT / "robots.txt", "User-agent: *\nAllow: /\nSitemap: {}sitemap.xml\n".format(SITE)
+    yield ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{}</urlset>\n'.format(
+        "".join("<url><loc>{}{}</loc></url>\n".format(SITE, u) for u in urls))
+
+
 def main():
     old = 0
-    for lang, path in (("en", ROOT / "index.html"), ("de", ROOT / "de" / "index.html")):
-        new = page(lang).encode("utf-8")
+    for path, text in outputs():
+        new = text.encode("utf-8")
         if "--check" in sys.argv:
             if not path.exists() or path.read_bytes().replace(b"\r\n", b"\n") != new:
-                print("out of date:", path.name)
+                print("out of date:", path.relative_to(ROOT).as_posix())
                 old = 1
         else:
             path.parent.mkdir(exist_ok=True)

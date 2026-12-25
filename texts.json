@@ -6,7 +6,7 @@
   "nav_hacks": "Hacks",
   "nav_lang": "Languages",
   "h1": "ROM hacks in your language",
-  "lead": "We translate Pokémon ROM hacks as fans, down to the signs on the houses. Unbound is finished in German. Three more hacks are on the way.",
+  "lead": "We translate Pokémon ROM hacks as fans, down to the signs on the houses. Unbound is finished in German. Five more hacks are on the way.",
   "cta": "See the hacks",
   "discord": "Join our Discord",
   "before": "Original",
@@ -115,7 +115,7 @@
   "nav_hacks": "Hacks",
   "nav_lang": "Sprachen",
   "h1": "ROM-Hacks in deiner Sprache",
-  "lead": "Wir übersetzen Pokémon-ROM-Hacks als Fans, bis hin zu den Schildern an den Häusern. Unbound ist auf Deutsch fertig. Drei weitere Hacks sind unterwegs.",
+  "lead": "Wir übersetzen Pokémon-ROM-Hacks als Fans, bis hin zu den Schildern an den Häusern. Unbound ist auf Deutsch fertig. Fünf weitere Hacks sind unterwegs.",
   "cta": "Zu den Hacks",
   "discord": "Zum Discord",
   "before": "Original",
@@ -201,8 +201,8 @@
    [
     "Danach",
     [
-     "Dreamstone Mysteries: die Geschichte von Cormoria übersetzen",
-     "Ghost Grey und Elysium: Rohfassung fertigstellen, dann lesen und spielen",
+     "Dreamstone Mysteries und Ghost Grey: bis zum Abspann spielen",
+     "Elysium: Witze und Ton überarbeiten, dann beide Teile spielen",
      "Odyssey und Emerald Legacy: Texte auslesen und sehen, was es braucht"
     ]
    ],

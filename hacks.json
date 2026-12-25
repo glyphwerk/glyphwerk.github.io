@@ -52,21 +52,21 @@
   "image": "radical_red.png",
   "en": {
    "state": "German version being tested",
-   "text": "Kanto made hard, with Pokémon up to generation nine. All texts are translated. Now we play it through and fix what sounds wrong. The picture shows our test build.",
+   "text": "Kanto made hard, with Pokémon up to generation nine. The texts are translated except for a few leftovers. Now we play it through and fix what sounds wrong. The picture shows our test build.",
    "alt": "German title screen of our Radical Red test build",
    "q": "Is there a German version of Pokémon Radical Red?",
    "more": [
-    "Not for download yet, but it is on its way. Version 4.1 is fully translated: 12,780 texts, plus moves, abilities and items with their official German names.",
+    "Not for download yet, but it is on its way. Version 4.1 is translated except for a few leftovers: about 12,780 texts, plus moves, abilities and items with their official German names.",
     "On 25 December 2026 we started all 742 trainer battles once and none of them crashed. We have not played it to the credits yet. The patch comes out after that."
    ]
   },
   "de": {
    "state": "Deutsche Fassung im Test",
-   "text": "Kanto in schwer, mit Pokémon bis zur neunten Generation. Alle Texte sind übersetzt, jetzt spielen wir die Fassung durch und bessern aus, was schief klingt. Das Bild zeigt unseren Teststand.",
+   "text": "Kanto in schwer, mit Pokémon bis zur neunten Generation. Die Texte sind bis auf einzelne Reste übersetzt, jetzt spielen wir die Fassung durch und bessern aus, was schief klingt. Das Bild zeigt unseren Teststand.",
    "alt": "Deutsches Titelbild unseres Teststands von Radical Red",
    "q": "Gibt es Pokémon Radical Red auf Deutsch?",
    "more": [
-    "Noch nicht zum Herunterladen, aber es ist in Arbeit. Version 4.1 ist komplett übersetzt: 12.780 Texte, dazu Attacken, Fähigkeiten und Items mit ihren offiziellen deutschen Namen.",
+    "Noch nicht zum Herunterladen, aber es ist in Arbeit. Version 4.1 ist bis auf einzelne Reste übersetzt: rund 12.780 Texte, dazu Attacken, Fähigkeiten und Items mit ihren offiziellen deutschen Namen.",
     "Am 25. Dezember 2026 haben wir alle 742 Trainerkämpfe einmal starten lassen, keiner ist abgestürzt. Bis zum Abspann gespielt haben wir es noch nicht. Erst danach geht der Patch raus."
    ]
   },

@@ -95,3 +95,8 @@ footer p+p{margin-top:8px}
 .others ul{list-style:none;padding:0;margin:20px 0 0}
 .others li{padding:12px 0;border-top:1px solid var(--line)}
 .others span{color:var(--soft);margin-left:12px}
+.shots{margin:48px 0 64px}
+.shots h2{margin-bottom:18px}
+.shots>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.shots img{width:100%;height:auto;border-radius:6px;image-rendering:pixelated}
+.shots figcaption{margin-top:8px}

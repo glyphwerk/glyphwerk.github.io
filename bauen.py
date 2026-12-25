@@ -133,6 +133,17 @@ UI = {"de": ("Alle Hacks", "{} auf Deutsch | Glyphwerk", "Stand", "Basis", "Orig
       "en": ("All hacks", "{} in German | Glyphwerk", "Status", "Based on", "Original by", "More hacks in German")}
 
 
+def gallery(h, lang, up):
+    """Pictures from our own play sessions, see shots.json."""
+    shots = json.loads((ROOT / "shots.json").read_text(encoding="utf-8")).get(h["id"])
+    if not shots:
+        return ""
+    title = "Aus unserem Teststand" if lang == "de" else "From our test build"
+    return '<section class="shots"><h2>{}</h2><div>{}</div></section>'.format(title, "".join(
+        '<figure><img src="{}assets/shots/{}" width="240" height="160" loading="lazy" alt="{}"><figcaption>{}</figcaption></figure>'.format(
+            up, s["image"], e(s[lang]), e(s[lang])) for s in shots))
+
+
 def hack_page(h, lang):
     """One page per hack, so that people who search for "<hack> German" find an honest answer."""
     d, t, ui, up = h[lang], TEXTS[lang], UI[lang], "../" if lang == "en" else "../../"
@@ -172,6 +183,7 @@ def hack_page(h, lang):
  </div>
 </article>
 <section class="answer"><h2>{q}</h2>{more}</section>
+{shots}
 <nav class="others" aria-label="{l_more}"><h2>{l_more}</h2><ul>{others}</ul></nav>
 </main>
 <footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
@@ -182,7 +194,7 @@ def hack_page(h, lang):
            data=json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"), all=e(ui[0]), other="{}{}{}/".format(up, "de/" if lang == "en" else "", h["id"]),
            olang="de" if lang == "en" else "en", oname="Deutsch" if lang == "en" else "English", status=h["status"], state=e(d["state"]),
            name=e(h["name"]), text=live(e(d["text"])), l_base=e(ui[3]), base=e(h["base"]), l_by=e(ui[4]), by=e(h["by"]), links=links,
-           q=e(d["q"]), more="".join("<p>{}</p>".format(e(x)) for x in d["more"]), l_more=e(ui[5]),
+           q=e(d["q"]), shots=gallery(h, lang, up), more="".join("<p>{}</p>".format(e(x)) for x in d["more"]), l_more=e(ui[5]),
            others="".join('<li><a href="../{}/">{}</a> <span>{}</span></li>'.format(o["id"], e(o["short"]), e(o[lang]["state"])) for o in HACKS if o is not h),
            legal=e(t["legal"]), ai=e(t["ai"]), script=SCRIPT if h["status"] == "ready" else "")
 

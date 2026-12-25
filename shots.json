@@ -1,0 +1,66 @@
+{
+ "ghost-grey": [
+  {
+   "image": "ghost-grey_orania.png",
+   "de": "Ankunft in Orania City",
+   "en": "Arriving in Vermilion City"
+  },
+  {
+   "image": "ghost-grey_schild.png",
+   "de": "Schilder mit echten Umlauten",
+   "en": "Signs with proper umlauts"
+  },
+  {
+   "image": "ghost-grey_menue.png",
+   "de": "Das Menü auf Deutsch",
+   "en": "The menu in German"
+  },
+  {
+   "image": "ghost-grey_kampf.png",
+   "de": "Auch die Kampftexte sind übersetzt",
+   "en": "Battle messages are translated too"
+  },
+  {
+   "image": "ghost-grey_laden.png",
+   "de": "Einkaufen bei Snack-Sniebel",
+   "en": "Shopping, with German item names"
+  },
+  {
+   "image": "ghost-grey_hoehle.png",
+   "de": "Selbst die Schrift im Ortsbild ist deutsch",
+   "en": "Even the lettering in the area picture is German"
+  }
+ ],
+ "dreamstone-mysteries": [
+  {
+   "image": "dreamstone-mysteries_gasthain.png",
+   "de": "Gasthain City",
+   "en": "Gasthain City, as it is called in German"
+  },
+  {
+   "image": "dreamstone-mysteries_labor.png",
+   "de": "Der Traumalysator im Labor",
+   "en": "The dream machine in the lab"
+  },
+  {
+   "image": "dreamstone-mysteries_kohla.png",
+   "de": "Kohla fordert dich heraus",
+   "en": "Your rival wants a battle"
+  },
+  {
+   "image": "dreamstone-mysteries_umlaute.png",
+   "de": "Umlaute und ß bei der Namenseingabe",
+   "en": "Umlauts on the naming screen"
+  },
+  {
+   "image": "dreamstone-mysteries_pokedex.png",
+   "de": "Ein Eintrag im Pokédex",
+   "en": "A Pokédex entry"
+  },
+  {
+   "image": "dreamstone-mysteries_kinger.png",
+   "de": "Unterwegs im Tunnel",
+   "en": "On the way through the tunnel"
+  }
+ ]
+}

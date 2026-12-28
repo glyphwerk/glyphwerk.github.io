@@ -6,7 +6,7 @@
   "nav_hacks": "Hacks",
   "nav_lang": "Languages",
   "h1": "ROM hacks in your language",
-  "lead": "We translate Pokémon ROM hacks as fans, down to the signs on the houses. Unbound is finished in German. Five more hacks are on the way.",
+  "lead": "We translate Pokémon ROM hacks as fans, down to the signs on the houses. Unbound is finished in German, Radical Red is out as a beta. Four more hacks are on the way.",
   "cta": "See the hacks",
   "discord": "Join our Discord",
   "before": "Original",
@@ -31,6 +31,7 @@
   ],
   "ready": "Ready",
   "work": "In testing",
+  "beta": "Beta",
   "start": "Started", "planned": "Planned",
   "open": "Open",
   "join": "Start a language",
@@ -85,7 +86,7 @@
    [
     "Now",
     [
-     "Radical Red: fix what we find while playing, then release the German patch",
+     "Radical Red: keep playing the beta and fix what you report",
      "Rocket Edition: play the first German version from start to finish"
     ]
    ],
@@ -115,7 +116,7 @@
   "nav_hacks": "Hacks",
   "nav_lang": "Sprachen",
   "h1": "ROM-Hacks in deiner Sprache",
-  "lead": "Wir übersetzen Pokémon-ROM-Hacks als Fans, bis hin zu den Schildern an den Häusern. Unbound ist auf Deutsch fertig. Fünf weitere Hacks sind unterwegs.",
+  "lead": "Wir übersetzen Pokémon-ROM-Hacks als Fans, bis hin zu den Schildern an den Häusern. Unbound ist auf Deutsch fertig, Radical Red gibt es als Beta. Vier weitere Hacks sind unterwegs.",
   "cta": "Zu den Hacks",
   "discord": "Zum Discord",
   "before": "Original",
@@ -140,6 +141,7 @@
   ],
   "ready": "Fertig",
   "work": "Im Test",
+  "beta": "Beta",
   "start": "Begonnen", "planned": "Geplant",
   "open": "Frei",
   "join": "Sprache beginnen",
@@ -194,7 +196,7 @@
    [
     "Jetzt",
     [
-     "Radical Red: beheben, was beim Spielen auffällt, dann den deutschen Patch veröffentlichen",
+     "Radical Red: die Beta weiterspielen und beheben, was ihr meldet",
      "Rocket Edition: die erste deutsche Fassung von vorn bis hinten spielen"
     ]
    ],

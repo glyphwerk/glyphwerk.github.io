@@ -61,6 +61,21 @@
    "image": "radical-red_rocket.png",
    "de": "Team Rocket ist auch schon da",
    "en": "Team Rocket got there first"
+  },
+  {
+   "image": "radical-red_misty.png",
+   "de": "Arenaleiterin Misty",
+   "en": "Gym Leader Misty"
+  },
+  {
+   "image": "radical-red_green.png",
+   "de": "Rivale Green vor der Nuggetbrücke",
+   "en": "Your rival before Nugget Bridge"
+  },
+  {
+   "image": "radical-red_nuggetbruecke.png",
+   "de": "Fünf Trainer auf der Nuggetbrücke",
+   "en": "Five trainers on Nugget Bridge"
   }
  ],
  "dreamstone-mysteries": [

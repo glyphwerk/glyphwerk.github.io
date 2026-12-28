@@ -17,7 +17,7 @@ e = html.escape
 
 def live(text):
     """{v1}/{v2}: version numbers, refreshed in the browser from the patch page. The number here is only the fallback."""
-    for key, number in (("v1", "v1.1.4"), ("v2", "v2.1.4")):
+    for key, number in (("v1", "v1.1.5"), ("v2", "v2.1.5")):
         text = text.replace("{" + key + "}", '<a class="live" data-live="{}" href="https://patch.pokemonunboundde.studio/aktuell/{}x/">{}</a>'.format(key, key[1], number))
     return text
 
@@ -51,7 +51,7 @@ fetch('https://patch.pokemonunboundde.studio/patcher/release.json').then(r=>r.js
 
 def hack(h, t, lang, up):
     d = h[lang]
-    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] == "ready" else "link", e(l["url"]), e(l[lang]))
+    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] != "work" else "link", e(l["url"]), e(l[lang]))
                     for i, l in enumerate(h["links"]))
     pic = '<img src="{}assets/{}" width="240" height="160" alt="{}">'.format(up, h["image"], e(d["alt"])) if h["image"] else '<div class="nopic" aria-hidden="true">{}</div>'.format(e(h["short"]))
     facts = "".join("<div><dt>{}</dt><dd>{}</dd></div>".format(e(a), e(b)) for a, b in (
@@ -83,8 +83,8 @@ def table(t, lang):
 
 def page(lang):
     t, up = TEXTS[lang], "" if lang == "en" else "../"
-    ready = [h for h in HACKS if h["status"] == "ready"]
-    work = [h for h in HACKS if h["status"] != "ready"]
+    ready = [h for h in HACKS if h["status"] != "work"]
+    work = [h for h in HACKS if h["status"] == "work"]
     return """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -138,7 +138,7 @@ def gallery(h, lang, up):
     shots = json.loads((ROOT / "shots.json").read_text(encoding="utf-8")).get(h["id"])
     if not shots:
         return ""
-    title = "Aus unserem Teststand" if lang == "de" else "From our test build"
+    title = {"de": ("Aus unserem Teststand", "Bilder aus dem Spiel"), "en": ("From our test build", "Pictures from the game")}[lang][h["status"] != "work"]
     return '<section class="shots"><h2>{}</h2><div>{}</div></section>'.format(title, "".join(
         '<figure><img src="{}assets/shots/{}" width="240" height="160" loading="lazy" alt="{}"><figcaption>{}</figcaption></figure>'.format(
             up, s["image"], e(s[lang]), e(s[lang])) for s in shots))
@@ -149,7 +149,7 @@ def hack_page(h, lang):
     d, t, ui, up = h[lang], TEXTS[lang], UI[lang], "../" if lang == "en" else "../../"
     path = "{}{}/".format("" if lang == "en" else "de/", h["id"])
     title, desc = ui[1].format(h["name"]), " ".join((d["state"] + ".", d["more"][0]))[:300]
-    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] == "ready" else "link", e(l["url"]), e(l[lang])) for i, l in enumerate(h["links"]))
+    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] != "work" else "link", e(l["url"]), e(l[lang])) for i, l in enumerate(h["links"]))
     data = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
         {"@type": "Question", "name": d["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join(d["more"])}}]}
     return """<!DOCTYPE html>

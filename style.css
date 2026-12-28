@@ -53,7 +53,7 @@ table{border-collapse:collapse;width:100%;min-width:680px}
 th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid #cfc4b0}
 thead th{font-size:15px;font-weight:600}
 tbody th{font-weight:700}
-td.ready{font-weight:750;color:#0b6b4d}
+td.ready,td.beta{font-weight:750;color:#0b6b4d}
 td.work{font-weight:700;color:#a33a29}
 td.start{font-weight:650}
 td.open{color:#6a6a78}

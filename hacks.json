@@ -46,40 +46,47 @@
   "id": "radical-red",
   "name": "Pokémon Radical Red",
   "short": "Radical Red",
-  "status": "work",
+  "status": "beta",
   "base": "FireRed",
   "by": "soupercell, koala4",
   "image": "radical_red.png",
   "en": {
-   "state": "German version being tested",
-   "text": "Kanto made hard, with Pokémon up to generation nine. The texts are translated except for a few leftovers. Now we play it through and fix what sounds wrong. The picture shows our test build.",
-   "alt": "German title screen of our Radical Red test build",
+   "state": "German beta, version DE v1.0.33",
+   "text": "Kanto made hard, with Pokémon up to generation nine. The German beta is out. We played it from the start to the second badge. Everything after that is translated, and we need your eyes on it.",
+   "alt": "German title screen of Pokémon Radical Red, version DE v1.0.33",
    "q": "Is there a German version of Pokémon Radical Red?",
    "more": [
-    "Not for download yet, but it is on its way. Version 4.1 is translated except for a few leftovers: about 12,780 texts, plus moves, abilities and items with their official German names.",
-    "On 25 December 2026 we started all 742 trainer battles once and none of them crashed. We have not played it to the credits yet. The patch comes out after that."
+    "Yes, as a beta since 29 December 2026. Version 4.1 is translated: about 12,780 texts, plus moves, abilities and items with their official German names.",
+    "We played it from the start to the second badge without a crash. From Vermilion City on, everything is translated but not yet played in one go. We have not tried link battles and trades.",
+    "You need your own ROM of Pokémon FireRed (USA) 1.0. Known mistakes are listed next to the download."
    ]
   },
   "de": {
-   "state": "Deutsche Fassung im Test",
-   "text": "Kanto in schwer, mit Pokémon bis zur neunten Generation. Die Texte sind bis auf einzelne Reste übersetzt, jetzt spielen wir die Fassung durch und bessern aus, was schief klingt. Das Bild zeigt unseren Teststand.",
-   "alt": "Deutsches Titelbild unseres Teststands von Radical Red",
+   "state": "Deutsche Beta, Version DE v1.0.33",
+   "text": "Kanto in schwer, mit Pokémon bis zur neunten Generation. Die deutsche Beta ist da. Vom Start bis zum zweiten Orden haben wir sie gespielt. Alles danach ist übersetzt, und da brauchen wir deine Augen.",
+   "alt": "Deutsches Titelbild von Pokémon Radical Red, Version DE v1.0.33",
    "q": "Gibt es Pokémon Radical Red auf Deutsch?",
    "more": [
-    "Noch nicht zum Herunterladen, aber es ist in Arbeit. Version 4.1 ist bis auf einzelne Reste übersetzt: rund 12.780 Texte, dazu Attacken, Fähigkeiten und Items mit ihren offiziellen deutschen Namen.",
-    "Am 25. Dezember 2026 haben wir alle 742 Trainerkämpfe einmal starten lassen, keiner ist abgestürzt. Bis zum Abspann gespielt haben wir es noch nicht. Erst danach geht der Patch raus."
+    "Ja, seit dem 29. Dezember 2026 als Beta. Version 4.1 ist übersetzt: rund 12.780 Texte, dazu Attacken, Fähigkeiten und Items mit ihren offiziellen deutschen Namen.",
+    "Vom Start bis zum zweiten Orden haben wir sie ohne Absturz gespielt. Ab Orania City ist alles übersetzt, aber noch nicht am Stück gespielt. Kämpfen und Tauschen mit Linkkabel haben wir noch nicht probiert.",
+    "Du brauchst eine eigene ROM von Pokémon FireRed (USA) 1.0. Was wir schon an Fehlern kennen, steht beim Download."
    ]
   },
   "links": [
    {
+    "url": "https://github.com/glyphwerk/radical-red-de/releases/latest",
+    "en": "Download the patch",
+    "de": "Patch herunterladen"
+   },
+   {
+    "url": "https://github.com/glyphwerk/radical-red-de/issues/new/choose",
+    "en": "Report a mistake",
+    "de": "Fehler melden"
+   },
+   {
     "url": "https://www.pokecommunity.com/threads/pokemon-radical-red-version-4-1-released-gen-9-dlc-pokemon-character-customization-now-available.437688/",
     "en": "The original game",
     "de": "Zum Originalspiel"
-   },
-   {
-    "url": "https://discord.gg/f57UWx5xPc",
-    "en": "Help testing on Discord",
-    "de": "Auf Discord mittesten"
    }
   ]
  },

@@ -31,6 +31,21 @@
       ]}
     ]
    }
+  },
+  {
+   "id": "dreamstone-mysteries",
+   "accent": "#f0a48c",
+   "deep": "#212131",
+   "code": "BPE",
+   "languages": {
+    "de": [
+     {"repo": "glyphwerk/dreamstone-mysteries-de", "tag": "de-v", "of": "", "current": true,
+      "assets": [
+       {"pattern": "_von_smaragd_usa\\.bps$", "en": "Pokémon Emerald (USA, Europe)", "de": "Pokémon Emerald (USA, Europe)"},
+       {"pattern": "_von_dreamstone_en\\.bps$", "en": "Dreamstone Mysteries in English", "de": "Dreamstone Mysteries auf Englisch"}
+      ]}
+    ]
+   }
   }
  ],
  "languages": {"de": "Deutsch"},
@@ -61,7 +76,7 @@
    "other": "This file belongs to {game}. Pick that game above.",
    "rev1": "This is FireRed (USA) 1.1. The patch needs version 1.0.",
    "leaf": "This is LeafGreen. The patch needs {base}.",
-   "local": "This is FireRed in another language. The patch needs the English one: {base}.",
+   "local": "This is the game in another language. The patch needs the English one: {base}.",
    "changed": "This is a changed or older version of the game. Please use a fresh copy: {base}.",
    "nogba": "This file does not fit. Please choose {base}.",
    "nozip": "There is no .gba file in this archive.",
@@ -101,7 +116,7 @@
    "other": "Diese Datei gehört zu {game}. Wähle oben dieses Spiel aus.",
    "rev1": "Das ist FireRed (USA) 1.1. Der Patch braucht Version 1.0.",
    "leaf": "Das ist die Blattgrüne Edition. Der Patch braucht {base}.",
-   "local": "Das ist FireRed in einer anderen Sprache, zum Beispiel die Feuerrote Edition. Der Patch braucht die englische Fassung: {base}.",
+   "local": "Das ist das Spiel in einer anderen Sprache, zum Beispiel die deutsche Edition. Der Patch braucht die englische Fassung: {base}.",
    "changed": "Das ist eine veränderte oder ältere Fassung des Spiels. Bitte nimm eine frische Kopie: {base}.",
    "nogba": "Diese Datei passt nicht. Bitte wähle {base}.",
    "nozip": "In diesem Archiv steckt keine .gba-Datei.",

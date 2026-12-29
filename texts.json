@@ -6,7 +6,7 @@
   "nav_hacks": "Hacks",
   "nav_lang": "Languages",
   "h1": "ROM hacks in your language",
-  "lead": "We translate Pokémon ROM hacks as fans, down to the signs on the houses. Unbound is finished in German, Radical Red is out as a beta. Four more hacks are on the way.",
+  "lead": "We translate Pokémon ROM hacks as fans, down to the signs on the houses. Unbound is finished in German, Radical Red and Dreamstone Mysteries are out as betas. Three more hacks are on the way.",
   "cta": "See the hacks",
   "discord": "Join our Discord",
   "before": "Original",
@@ -87,15 +87,15 @@
    [
     "Now",
     [
-     "Radical Red: keep playing the beta and fix what you report",
+     "Radical Red and Dreamstone Mysteries: keep playing the betas and fix what you report",
      "Rocket Edition: play the first German version from start to finish"
     ]
    ],
    [
     "Next",
     [
-     "Dreamstone Mysteries: translate the story of Cormoria",
-     "Ghost Grey and Elysium: finish the first draft, then read and play it",
+     "Ghost Grey: play it through to the credits",
+     "Elysium: polish jokes and tone, then play both parts",
      "Odyssey and Emerald Legacy: read the texts and see what it takes"
     ]
    ],
@@ -117,7 +117,7 @@
   "nav_hacks": "Hacks",
   "nav_lang": "Sprachen",
   "h1": "ROM-Hacks in deiner Sprache",
-  "lead": "Wir übersetzen Pokémon-ROM-Hacks als Fans, bis hin zu den Schildern an den Häusern. Unbound ist auf Deutsch fertig, Radical Red gibt es als Beta. Vier weitere Hacks sind unterwegs.",
+  "lead": "Wir übersetzen Pokémon-ROM-Hacks als Fans, bis hin zu den Schildern an den Häusern. Unbound ist auf Deutsch fertig, Radical Red und Dreamstone Mysteries gibt es als Beta. Drei weitere Hacks sind unterwegs.",
   "cta": "Zu den Hacks",
   "discord": "Zum Discord",
   "before": "Original",
@@ -198,14 +198,14 @@
    [
     "Jetzt",
     [
-     "Radical Red: die Beta weiterspielen und beheben, was ihr meldet",
+     "Radical Red und Dreamstone Mysteries: die Betas weiterspielen und beheben, was ihr meldet",
      "Rocket Edition: die erste deutsche Fassung von vorn bis hinten spielen"
     ]
    ],
    [
     "Danach",
     [
-     "Dreamstone Mysteries und Ghost Grey: bis zum Abspann spielen",
+     "Ghost Grey: bis zum Abspann spielen",
      "Elysium: Witze und Ton überarbeiten, dann beide Teile spielen",
      "Odyssey und Emerald Legacy: Texte auslesen und sehen, was es braucht"
     ]

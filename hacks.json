@@ -99,40 +99,52 @@
   "id": "dreamstone-mysteries",
   "name": "Pokémon Dreamstone Mysteries",
   "short": "Dreamstone Mysteries",
-  "status": "work",
+  "status": "beta",
   "base": "Emerald",
   "by": "dsmyst",
   "image": "dreamstone_de.png",
   "en": {
-   "state": "First German version, being tested",
-   "text": "A new region called Cormoria with its own story. The author invites translations. The first German version runs and we are playing it now.",
-   "alt": "German title screen of our test build of Pokémon Dreamstone Mysteries",
+   "state": "German beta, version DE v0.9",
+   "text": "A new region called Cormoria with its own story. The author invites translations, and the German beta is out. Test runs reached the seventh badge. Everything after that is translated, and we need your eyes on it.",
+   "alt": "German title screen of Pokémon Dreamstone Mysteries, version DE v0.9",
    "q": "Is there a German version of Pokémon Dreamstone Mysteries?",
    "more": [
-    "Not for download yet. A first German version exists since 25 December 2026, and we have played it to the fifth badge.",
-    "Dreamstone Mysteries is based on Emerald and has open source code. So we translate the source texts directly and build the game from them."
+    "Yes, as a beta since 29 December 2026. About 18,400 texts are translated, from the story to the menus. Places, characters and puns got German names, Pokémon and moves have their official ones.",
+    "Our automated test runs reached the seventh badge without a crash, with help in hard battles. From the eighth badge on, everything is translated but not yet played. We have not tried link battles and trades.",
+    "You need your own ROM of Pokémon Emerald (USA, Europe) or the English Dreamstone Mysteries. Known mistakes are listed next to the download."
    ]
   },
   "de": {
-   "state": "Erste deutsche Fassung, im Test",
-   "text": "Eine neue Region namens Cormoria mit eigener Geschichte. Übersetzungen sind vom Autor ausdrücklich erwünscht. Die erste deutsche Fassung läuft, wir spielen sie gerade.",
-   "alt": "Deutsches Titelbild unseres Teststands von Pokémon Dreamstone Mysteries",
+   "state": "Deutsche Beta, Version DE v0.9",
+   "text": "Eine neue Region namens Cormoria mit eigener Geschichte. Der Autor lädt zum Übersetzen ein, und die deutsche Beta ist da. Testläufe kamen bis zum siebten Orden. Alles danach ist übersetzt, und da brauchen wir deine Augen.",
+   "alt": "Deutsches Titelbild von Pokémon Dreamstone Mysteries, Version DE v0.9",
    "q": "Gibt es Pokémon Dreamstone Mysteries auf Deutsch?",
    "more": [
-    "Noch nicht zum Herunterladen. Eine erste deutsche Fassung gibt es seit dem 25. Dezember 2026, bis zum fünften Orden haben wir sie gespielt.",
-    "Dreamstone Mysteries baut auf Smaragd auf und hat einen offenen Quellcode. Deshalb übersetzen wir hier direkt in den Quelltexten und bauen das Spiel daraus."
+    "Ja, seit dem 29. Dezember 2026 als Beta. Rund 18.400 Texte sind übersetzt, von der Geschichte bis zu den Menüs. Orte, Figuren und Wortspiele haben deutsche Namen bekommen, Pokémon und Attacken heißen wie in den offiziellen Spielen.",
+    "Unsere automatischen Testläufe kamen ohne Absturz bis zum siebten Orden, bei schweren Kämpfen mit Hilfe. Ab dem achten Orden ist alles übersetzt, aber noch nicht gespielt. Kämpfen und Tauschen mit Linkkabel haben wir noch nicht probiert.",
+    "Du brauchst eine eigene ROM von Pokémon Emerald (USA, Europe), dem englischen Smaragd, oder das englische Dreamstone Mysteries. Was wir schon an Fehlern kennen, steht beim Download."
    ]
   },
   "links": [
    {
+    "url": "patcher/#dreamstone-mysteries",
+    "en": "Patch in the browser",
+    "de": "Im Browser patchen"
+   },
+   {
+    "url": "https://github.com/glyphwerk/dreamstone-mysteries-de/releases/latest",
+    "en": "Patch file",
+    "de": "Patch-Datei"
+   },
+   {
+    "url": "https://github.com/glyphwerk/dreamstone-mysteries-de/issues/new/choose",
+    "en": "Report a mistake",
+    "de": "Fehler melden"
+   },
+   {
     "url": "https://github.com/dsmyst/dreamstone-mysteries",
     "en": "The original game",
     "de": "Zum Originalspiel"
-   },
-   {
-    "url": "https://discord.gg/f57UWx5xPc",
-    "en": "Join in on Discord",
-    "de": "Auf Discord mitmachen"
    }
   ]
  },

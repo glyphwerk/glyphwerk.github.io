@@ -31,7 +31,7 @@ function show() {
   document.body.style.setProperty('--stage', meta.deep);
   document.querySelectorAll('#games input').forEach(i => { i.checked = i.value === game.id; });
   choices($('langs'), 'lang', Object.keys(game.languages).map(l => [cfg.languages[l], l === lang, l, l]), l => { lang = l; version = game.languages[l][0]; show(); });
-  choices($('versions'), 'version', versions.map(v => [v.version + ' (' + meta.short + ' ' + v.of + (versions.length > 1 && v.current ? ', ' + T.newest : '') + ')', v === version, v]), v => { version = v; show(); });
+  choices($('versions'), 'version', versions.map(v => [v.version + ' (' + (meta.short + ' ' + v.of).trim() + (versions.length > 1 && v.current ? ', ' + T.newest : '') + ')', v === version, v]), v => { version = v; show(); });
   $('needs').textContent = T.needs + ' ' + bases();
   $('beta').hidden = meta.status !== 'beta';
   $('about').href = cfg.home + game.id + '/';
@@ -61,7 +61,8 @@ function check() {
     if (p.target === rom.crc) { known = fill(T.already, { game: name, version: v.version }); reason = 'already'; }
     else if (p.source === rom.crc && !known) { known = fill(T.other, { game: name }); reason = 'other'; }
   }
-  const c = rom.code, why = c.startsWith('BPG') ? 'leaf' : c === 'BPRE' ? (rom.rev === 1 ? 'rev1' : 'changed') : c.startsWith('BPR') ? 'local' : 'nogba';
+  const c = rom.code, base = cfg.games[game.id].code;
+  const why = base === 'BPR' && c.startsWith('BPG') ? 'leaf' : c === 'BPRE' && base === 'BPR' && rom.rev === 1 ? 'rev1' : c === base + 'E' ? 'changed' : c.startsWith(base) ? 'local' : 'nogba';
   fail(reason || why);
   say(known || fill(T[why], { base: bases() }), 'bad');
 }

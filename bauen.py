@@ -216,7 +216,7 @@ def patcher_page(lang):
         accent=g["accent"], id=g["id"], on=" checked" if i == 0 else "", up=up, image=by_id[g["id"]]["image"], name=e(by_id[g["id"]]["name"]))
         for i, g in enumerate(PATCHER["games"]))
     config = {"lang": lang, "root": up, "home": "../", "languages": PATCHER["languages"],
-              "games": {g["id"]: {"accent": g["accent"], "deep": g["deep"], "name": by_id[g["id"]]["name"], "short": by_id[g["id"]]["short"],
+              "games": {g["id"]: {"accent": g["accent"], "deep": g["deep"], "code": g.get("code", "BPR"), "name": by_id[g["id"]]["name"], "short": by_id[g["id"]]["short"],
                                   "status": by_id[g["id"]]["status"]} for g in PATCHER["games"]},
               "text": {k: p[k] for k in p if k not in ("title", "desc", "h1", "lead", "legal_h", "legal_p")}}
     return """<!DOCTYPE html>

@@ -11,6 +11,10 @@ const ask = (m, transfer = []) => new Promise(ok => {
 const say = (text, kind = '') => { $('status').textContent = text; $('status').className = 'status ' + kind; };
 const bases = () => version.patches.map(p => p[cfg.lang]).join(T.or);
 
+// One count per chosen file: gw-rom, then gw-fail with the reason or gw-ok with the version.
+const track = (what, more = '') => window.count(['gw', what, game.id, lang].join('-') + (more && '-' + more), true);
+const fail = reason => { if (!rom.counted) { rom.counted = true; track('fail', reason); } };
+
 function choices(box, name, items, pick) {
   box.replaceChildren(...items.map(([label, on, value, code]) => {
     const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
@@ -45,20 +49,21 @@ function forget() {
 function check() {
   match = null; $('go').disabled = true;
   if (!rom) return say('');
-  if (rom.problem) return say(fill(T[rom.problem], { base: bases() }), 'bad');
+  if (rom.problem) { fail(rom.problem); return say(fill(T[rom.problem], { base: bases() }), 'bad'); }
   match = version.patches.find(p => p.source === rom.crc) || null;
   if (match) { $('go').disabled = false; return say(fill(T.fits, { base: match[cfg.lang] }), 'good'); }
   // The file may fit the other version of this game, or it is a finished translation, or it belongs to another game.
   const same = game.languages[lang].find(v => v.patches.some(p => p.source === rom.crc));
   if (same) { version = same; return show(); }
-  let known = '';
+  let known = '', reason = '';
   for (const g of games) for (const v of Object.values(g.languages).flat()) for (const p of v.patches) {
     const name = cfg.games[g.id].name;
-    if (p.target === rom.crc) known = fill(T.already, { game: name, version: v.version });
-    else if (p.source === rom.crc && !known) known = fill(T.other, { game: name });
+    if (p.target === rom.crc) { known = fill(T.already, { game: name, version: v.version }); reason = 'already'; }
+    else if (p.source === rom.crc && !known) { known = fill(T.other, { game: name }); reason = 'other'; }
   }
-  const c = rom.code, why = c.startsWith('BPG') ? T.leaf : c === 'BPRE' ? (rom.rev === 1 ? T.rev1 : T.changed) : c.startsWith('BPR') ? T.local : T.nogba;
-  say(known || fill(why, { base: bases() }), 'bad');
+  const c = rom.code, why = c.startsWith('BPG') ? 'leaf' : c === 'BPRE' ? (rom.rev === 1 ? 'rev1' : 'changed') : c.startsWith('BPR') ? 'local' : 'nogba';
+  fail(reason || why);
+  say(known || fill(T[why], { base: bases() }), 'bad');
 }
 
 async function choose(file) {
@@ -66,7 +71,7 @@ async function choose(file) {
   forget(); match = null; $('name').textContent = file.name; $('go').disabled = true;
   say(T.checking);
   rom = await ask({ file });
-  if (game) check();
+  if (game) { track('rom'); check(); }
 }
 
 function save() {
@@ -83,14 +88,14 @@ async function go() {
     const r = await fetch(cfg.root + 'patcher/patches/' + p.file);
     if (!r.ok) throw Error(r.status);
     patch = await r.arrayBuffer();
-  } catch { if (p === match) { $('go').disabled = false; say(T.net, 'bad'); } return; }
+  } catch { if (p === match) { $('go').disabled = false; say(T.net, 'bad'); track('fail', 'net'); } return; }
   if (p !== match) return;
   const res = await ask({ patch, target: p.target }, [patch]);
   if (p !== match) return;
   $('go').disabled = false;
-  if (res.problem) return say(T.broken, 'bad');
+  if (res.problem) { track('fail', 'broken'); return say(T.broken, 'bad'); }
   saved = { name, url: URL.createObjectURL(new Blob([res.rom], { type: 'application/octet-stream' })) };
-  save();
+  save(); track('ok', version.version);
   $('go').textContent = T.again;
   say(fill(T.done, { file: name }), 'good');
 }

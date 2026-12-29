@@ -98,6 +98,7 @@ def page(lang):
 <meta property="og:url" content="{site}{path}"><meta property="og:image" content="{site}assets/preview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
+<script defer src="{up}count.js"></script>
 </head>
 <body>
 <a class="skip" href="#hacks">{skip}</a>
@@ -120,7 +121,7 @@ def page(lang):
 <section class="wrap tool"><img src="{up}assets/logo.svg" width="120" height="120" alt=""><div><h2>{tool_h}</h2><p class="note">{tool_p}</p>
 <p class="links"><a class="btn" href="https://github.com/glyphwerk/glyphwerk">{tool}</a><a class="link" href="https://discord.gg/f57UWx5xPc">{tool2}</a></p></div></section>
 </main>
-<footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
+<footer><div class="wrap"><p>{legal}</p><p>{ai} {counting}</p></div></footer>
 {script}
 </body>
 </html>
@@ -165,6 +166,7 @@ def hack_page(h, lang):
 <meta property="og:url" content="{site}{path}"><meta property="og:image" content="{site}assets/{image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
+<script defer src="{up}count.js"></script>
 <script type="application/ld+json">{data}</script>
 </head>
 <body>
@@ -187,7 +189,7 @@ def hack_page(h, lang):
 {shots}
 <nav class="others" aria-label="{l_more}"><h2>{l_more}</h2><ul>{others}</ul></nav>
 </main>
-<footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
+<footer><div class="wrap"><p>{legal}</p><p>{ai} {counting}</p></div></footer>
 {script}
 </body>
 </html>
@@ -197,7 +199,7 @@ def hack_page(h, lang):
            name=e(h["name"]), text=live(e(d["text"])), l_base=e(ui[3]), base=e(h["base"]), l_by=e(ui[4]), by=e(h["by"]), links=links,
            q=e(d["q"]), shots=gallery(h, lang, up), more="".join("<p>{}</p>".format(e(x)) for x in d["more"]), l_more=e(ui[5]),
            others="".join('<li><a href="../{}/">{}</a> <span>{}</span></li>'.format(o["id"], e(o["short"]), e(o[lang]["state"])) for o in HACKS if o is not h),
-           legal=e(t["legal"]), ai=e(t["ai"]), script=SCRIPT if h["status"] == "ready" else "")
+           legal=e(t["legal"]), ai=e(t["ai"]), counting=e(t["counting"]), script=SCRIPT if h["status"] == "ready" else "")
 
 
 def patch_link(url, lang):
@@ -229,6 +231,7 @@ def patcher_page(lang):
 <meta property="og:url" content="{site}{path}"><meta property="og:image" content="{site}assets/preview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
+<script defer src="{up}count.js"></script>
 <script id="config" type="application/json">{config}</script>
 <script defer src="{up}patcher/patcher.js"></script>
 </head>
@@ -255,7 +258,7 @@ def patcher_page(lang):
 <p class="links"><a class="link" id="about" href="../">{about}</a><a class="link" id="notes" href="https://github.com/glyphwerk">{notes}</a><a class="link" id="own" href="https://patch.pokemonunboundde.studio/patcher/" hidden>{own}</a></p>
 <section class="answer"><h2>{legal_h}</h2><p>{legal_p}</p></section>
 </div></main>
-<footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
+<footer><div class="wrap"><p>{legal}</p><p>{ai} {counting}</p></div></footer>
 </body>
 </html>
 """.format(lang=lang, title=e(p["title"]), desc=e(p["desc"]), site=SITE, path=path, up=up,
@@ -264,7 +267,7 @@ def patcher_page(lang):
            oname="Deutsch" if lang == "en" else "English", h1=e(p["h1"]), lead=e(p["lead"]), game=e(p["game"]), games=games,
            l_lang=e(p["lang"]), l_edition=e(p["edition"]), beta=e(p["beta"]), l_rom=e(p["rom"]), pick=e(p["pick"]), drop=e(p["drop"]),
            go=e(p["go"]), about=e(p["about"]), notes=e(p["notes"]), own=e(p["own"]), legal_h=e(p["legal_h"]), legal_p=e(p["legal_p"]),
-           legal=e(t["legal"]), ai=e(t["ai"]))
+           legal=e(t["legal"]), ai=e(t["ai"]), counting=e(t["counting"]))
 
 
 def outputs():

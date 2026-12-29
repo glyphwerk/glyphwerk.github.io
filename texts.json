@@ -21,7 +21,7 @@
   "language": "Language",
   "lang_de": "German",
   "table_title": "Which languages are open?",
-  "table_p": "We started with German because that is what we speak. The tools work for other languages too. If you want to translate one of these hacks into yours, tell us on Discord.",
+  "table_p": "We started with German because that is what we speak. The tools work for other languages too. If you want to translate one of these hacks into your language, tell us on Discord.",
   "languages": [
    "German",
    "French",
@@ -49,7 +49,7 @@
    ],
    [
     "Correct",
-    "Correct, but nobody talks like that. So the sentence gets rewritten until it sounds like a person.",
+    "Correct, but nobody talks like that. So the sentence gets rewritten until it sounds natural.",
     "Wir hoffen, dass du auf deiner Reise viele Menschen kennenlernst und über dich hinauswächst."
    ],
    [
@@ -59,26 +59,26 @@
    ],
    [
     "Build",
-    "The text goes into the ROM. More than a dozen checks look for broken pointers, foreign bytes and cut letters.",
+    "The text goes into the ROM. More than a dozen checks look for misplaced text, unexpected data and cut letters.",
     null
    ],
    [
     "Play",
-    "Then we start the game and look. Bots walk through towns and talk to people, and we play it ourselves.",
+    "Then we start the game and check it on screen. Bots walk through towns and talk to people, and we play it ourselves.",
     null
    ]
   ],
   "tool": "Glyphwerk on GitHub",
   "legal": "Unofficial fan project. Not connected with Nintendo, Game Freak or The Pokémon Company. We only share patches, never ROMs. The hacks belong to their authors.",
   "ai": "Our translations are AI-assisted and checked in the game.",
-  "counting": "We count page views and patches anonymously with GoatCounter, without cookies.",
+  "counting": "We count page views and finished patches anonymously with GoatCounter, without cookies.",
   "nav_map": "Roadmap",
   "nav_how": "How it works",
   "map_h": "Roadmap",
   "map_p": "No dates, because we play everything before it goes out.",
-  "how_p": "This is a real one from the intro of Radical Red, one of 12,780 texts in that game.",
+  "how_p": "This is a real sentence from the intro of Radical Red, one of 12,780 texts in that game.",
   "tool_h": "The tool behind it",
-  "tool_p": "Glyphwerk reads and writes the games, moves texts that need more room and checks every build. It is open source and works for hacks based on FireRed and Emerald, from a finished ROM or from source code. If you have a hack in mind, this is where you start.",
+  "tool_p": "Glyphwerk reads and writes the game files, moves texts that need more room and checks every build. It is open source and works for hacks based on FireRed and Emerald, from a finished ROM or from source code. If you have a hack in mind, this is where you start.",
   "tool2": "Suggest a hack",
   "draft": "First draft",
   "final": "Corrected",
@@ -126,7 +126,7 @@
   "after_alt": "Dasselbe Gebäude mit deutschem Schild",
   "ready_h": "Jetzt spielbar",
   "work_h": "In Arbeit",
-  "work_p": "Hier kannst du zusehen, wie es vorangeht. Sobald sich eine Fassung gut spielt, veröffentlichen wir den deutschen Patch. Wir nennen die Autoren und geben nie ROMs heraus.",
+  "work_p": "Hier kannst du zusehen, wie es vorangeht. Sobald sich eine Fassung gut spielen lässt, veröffentlichen wir den deutschen Patch. Wir nennen die Autoren und geben nie ROMs heraus.",
   "base": "Basis",
   "by": "Original von",
   "language": "Sprache",
@@ -160,7 +160,7 @@
    ],
    [
     "Verbessern",
-    "Richtig, aber so redet niemand. Also wird der Satz umgeschrieben, bis er nach einem Menschen klingt.",
+    "Richtig, aber so redet niemand. Also wird der Satz umgeschrieben, bis er natürlich klingt.",
     "Wir hoffen, dass du auf deiner Reise viele Menschen kennenlernst und über dich hinauswächst."
    ],
    [
@@ -170,26 +170,26 @@
    ],
    [
     "Einbauen",
-    "Der Text kommt in die ROM. Mehr als ein Dutzend Prüfungen suchen nach kaputten Zeigern, fremden Bytes und abgeschnittenen Buchstaben.",
+    "Der Text kommt in die ROM. Mehr als ein Dutzend Prüfungen suchen nach Text an der falschen Stelle, unerwarteten Daten und abgeschnittenen Buchstaben.",
     null
    ],
    [
     "Spielen",
-    "Dann starten wir das Spiel und sehen nach. Bots laufen durch die Städte und sprechen Leute an, und wir spielen selbst.",
+    "Dann starten wir das Spiel und schauen, ob alles stimmt. Bots laufen durch die Städte und sprechen Leute an, und wir spielen selbst.",
     null
    ]
   ],
   "tool": "Glyphwerk auf GitHub",
   "legal": "Inoffizielles Fanprojekt ohne Verbindung zu Nintendo, Game Freak oder The Pokémon Company. Wir teilen nur Patches, nie ROMs. Die Hacks gehören denen, die sie gemacht haben.",
   "ai": "Unsere Übersetzungen sind KI-gestützt und im Spiel geprüft.",
-  "counting": "Wir zählen Seitenaufrufe und Patches anonym mit GoatCounter, ohne Cookies.",
+  "counting": "Wir zählen Seitenaufrufe und erstellte Patches anonym mit GoatCounter, ohne Cookies.",
   "nav_map": "Roadmap",
   "nav_how": "So geht's",
   "map_h": "Roadmap",
   "map_p": "Ohne Datum, weil wir alles spielen, bevor es rausgeht.",
   "how_p": "Er stammt wirklich aus dem Vorspann von Radical Red, einer von 12.780 Texten in diesem Spiel.",
   "tool_h": "Das Werkzeug dahinter",
-  "tool_p": "Glyphwerk liest und schreibt die Spiele, zieht Texte um, die mehr Platz brauchen, und prüft jeden Stand. Es ist quelloffen und arbeitet mit Hacks auf Basis von Feuerrot und Smaragd, aus der fertigen ROM oder aus dem Quellcode. Wenn du einen Hack im Kopf hast, fang hier an.",
+  "tool_p": "Glyphwerk liest und schreibt die Spieldateien, zieht Texte um, die mehr Platz brauchen, und prüft jeden Stand. Es ist quelloffen und arbeitet mit Hacks auf Basis von Feuerrot und Smaragd, aus der fertigen ROM oder aus dem Quellcode. Wenn du einen Hack im Kopf hast, fang hier an.",
   "tool2": "Hack vorschlagen",
   "draft": "Erster Entwurf",
   "final": "Verbessert",
@@ -198,7 +198,7 @@
    [
     "Jetzt",
     [
-     "Radical Red und Dreamstone Mysteries: die Betas weiterspielen und beheben, was ihr meldet",
+     "Radical Red und Dreamstone Mysteries: die Betas weiterspielen und beheben, was du meldest",
      "Rocket Edition: die erste deutsche Fassung von vorn bis hinten spielen"
     ]
    ],

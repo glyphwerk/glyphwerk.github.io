@@ -14,7 +14,7 @@
    "q": "Is there a German version of Pokémon Unbound?",
    "more": [
     "Yes, and it is finished. The whole story of Borrius is playable in German, with missions, menus, battle texts and the signs on the buildings.",
-    "Characters address you correctly as a boy or a girl, and the naming screen has Ä, Ö, Ü and ß. Places and characters can be switched back to English in the options.",
+    "Characters address you correctly as a boy or a girl, and the naming screen has Ä, Ö, Ü and ß. Place and character names can be switched back to English in the options.",
     "You need your own ROM. The patcher runs in your browser, on phones too, and your file never leaves your device."
    ]
   },
@@ -25,8 +25,8 @@
    "q": "Gibt es Pokémon Unbound auf Deutsch?",
    "more": [
     "Ja, und es ist fertig. Du kannst die ganze Geschichte von Borrius auf Deutsch spielen, mit Missionen, Menüs, Kampftexten und Schildern an den Häusern.",
-    "Die Figuren sprechen dich richtig als Jungen oder Mädchen an, und im Namensfeld gibt es Ä, Ö, Ü und ß. Ortsnamen und Figuren kannst du in den Optionen auf Englisch umstellen.",
-    "Du brauchst eine eigene ROM. Der Patch läuft im Browser, auch am Handy, und deine Datei verlässt dein Gerät nicht."
+    "Die Figuren sprechen dich richtig als Jungen oder Mädchen an, und im Namensfeld gibt es Ä, Ö, Ü und ß. Namen von Orten und Figuren kannst du in den Optionen auf Englisch umstellen.",
+    "Du brauchst eine eigene ROM. Der Patcher läuft im Browser, auch am Handy, und deine Datei verlässt dein Gerät nicht."
    ]
   },
   "links": [
@@ -52,7 +52,7 @@
   "image": "radical_red.png",
   "en": {
    "state": "German beta, version DE v1.0.33",
-   "text": "Kanto made hard, with Pokémon up to generation nine. The German beta is out. We played it from the start to the second badge. Everything after that is translated, and we need your eyes on it.",
+   "text": "A harder Kanto, with Pokémon up to generation nine. The German beta is out. We played it from the start to the second badge. Everything after that is translated, and we need your eyes on it.",
    "alt": "German title screen of Pokémon Radical Red, version DE v1.0.33",
    "q": "Is there a German version of Pokémon Radical Red?",
    "more": [
@@ -63,7 +63,7 @@
   },
   "de": {
    "state": "Deutsche Beta, Version DE v1.0.33",
-   "text": "Kanto in schwer, mit Pokémon bis zur neunten Generation. Die deutsche Beta ist da. Vom Start bis zum zweiten Orden haben wir sie gespielt. Alles danach ist übersetzt, und da brauchen wir deine Augen.",
+   "text": "Kanto, aber schwerer, mit Pokémon bis zur neunten Generation. Die deutsche Beta ist da. Vom Start bis zum zweiten Orden haben wir sie gespielt. Alles danach ist übersetzt, und da brauchen wir deine Augen.",
    "alt": "Deutsches Titelbild von Pokémon Radical Red, Version DE v1.0.33",
    "q": "Gibt es Pokémon Radical Red auf Deutsch?",
    "more": [
@@ -105,13 +105,13 @@
   "image": "dreamstone_de.png",
   "en": {
    "state": "German beta, version DE v0.9",
-   "text": "A new region called Cormoria with its own story. The author invites translations, and the German beta is out. Test runs reached the seventh badge. Everything after that is translated, and we need your eyes on it.",
+   "text": "A new region called Cormoria with its own story. The author welcomes translations, and the German beta is out. Test runs reached the seventh badge. Everything after that is translated, and we need your eyes on it.",
    "alt": "German title screen of Pokémon Dreamstone Mysteries, version DE v0.9",
    "q": "Is there a German version of Pokémon Dreamstone Mysteries?",
    "more": [
-    "Yes, as a beta since 29 December 2026. About 18,400 texts are translated, from the story to the menus. Places, characters and puns got German names, Pokémon and moves have their official ones.",
+    "Yes, as a beta since 29 December 2026. About 18,400 texts are translated, from the story to the menus. Places and characters got German names, puns were rewritten, and Pokémon and moves use the official German names.",
     "Our automated test runs reached the seventh badge without a crash, with help in hard battles. From the eighth badge on, everything is translated but not yet played. We have not tried link battles and trades.",
-    "You need your own ROM of Pokémon Emerald (USA, Europe) or the English Dreamstone Mysteries. Known mistakes are listed next to the download."
+    "You need your own ROM of Pokémon Emerald (USA, Europe) or of the English Dreamstone Mysteries. Known mistakes are listed next to the download."
    ]
   },
   "de": {
@@ -120,9 +120,9 @@
    "alt": "Deutsches Titelbild von Pokémon Dreamstone Mysteries, Version DE v0.9",
    "q": "Gibt es Pokémon Dreamstone Mysteries auf Deutsch?",
    "more": [
-    "Ja, seit dem 29. Dezember 2026 als Beta. Rund 18.400 Texte sind übersetzt, von der Geschichte bis zu den Menüs. Orte, Figuren und Wortspiele haben deutsche Namen bekommen, Pokémon und Attacken heißen wie in den offiziellen Spielen.",
+    "Ja, seit dem 29. Dezember 2026 als Beta. Rund 18.400 Texte sind übersetzt, von der Geschichte bis zu den Menüs. Orte und Figuren haben deutsche Namen bekommen, Wortspiele sind neu erfunden, und Pokémon und Attacken heißen wie in den offiziellen Spielen.",
     "Unsere automatischen Testläufe kamen ohne Absturz bis zum siebten Orden, bei schweren Kämpfen mit Hilfe. Ab dem achten Orden ist alles übersetzt, aber noch nicht gespielt. Kämpfen und Tauschen mit Linkkabel haben wir noch nicht probiert.",
-    "Du brauchst eine eigene ROM von Pokémon Emerald (USA, Europe), dem englischen Smaragd, oder das englische Dreamstone Mysteries. Was wir schon an Fehlern kennen, steht beim Download."
+    "Du brauchst eine eigene ROM von Pokémon Emerald (USA, Europe) oder vom englischen Dreamstone Mysteries. Die deutsche Smaragd-Edition passt nicht. Was wir schon an Fehlern kennen, steht beim Download."
    ]
   },
   "links": [
@@ -158,22 +158,22 @@
   "image": "rocket.png",
   "en": {
    "state": "First German version, being tested",
-   "text": "Kanto from the other side: you join Team Rocket and steal your way up. The first German version is translated and starts. The picture still shows the original.",
+   "text": "Kanto from the other side: you join Team Rocket and steal your way up. The first German version is translated and the game starts. The picture still shows the original.",
    "alt": "Original title screen of Pokémon FireRed: Rocket Edition",
    "q": "Is there a German version of Pokémon Rocket Edition?",
    "more": [
-    "Not for download yet. The first German version is translated and starts, but we still have to play it from start to finish.",
-    "Team Rocket talks differently from a well-behaved trainer, so tone gets extra attention here."
+    "Not for download yet. The first German version is translated and the game starts, but we still have to play it from start to finish.",
+    "Team Rocket talks differently from a well-behaved trainer, so we pay extra attention to the tone here."
    ]
   },
   "de": {
    "state": "Erste deutsche Fassung, im Test",
-   "text": "Kanto von der anderen Seite: Du gehst zu Team Rocket und klaust dich nach oben. Die erste deutsche Fassung ist übersetzt und startet. Das Bild zeigt noch das Original.",
+   "text": "Kanto von der anderen Seite: Du gehst zu Team Rocket und klaust dich nach oben. Die erste deutsche Fassung ist übersetzt und das Spiel startet. Das Bild zeigt noch das Original.",
    "alt": "Originales Titelbild von Pokémon FireRed: Rocket Edition",
    "q": "Gibt es Pokémon Rocket Edition auf Deutsch?",
    "more": [
-    "Noch nicht zum Herunterladen. Die erste deutsche Fassung ist übersetzt und startet, wir müssen sie noch von vorn bis hinten spielen.",
-    "Team Rocket redet anders als ein braver Trainer. Darum lesen wir hier besonders auf den Ton."
+    "Noch nicht zum Herunterladen. Die erste deutsche Fassung ist übersetzt und das Spiel startet, wir müssen sie noch von vorn bis hinten spielen.",
+    "Team Rocket redet anders als ein braver Trainer. Darum achten wir hier besonders auf den Ton."
    ]
   },
   "links": [
@@ -204,12 +204,12 @@
    "q": "Is there a German version of Pokémon Ghost Grey?",
    "more": [
     "Not for download yet. The story is fully translated, and our test build has been played up to the first badge.",
-    "Ghost Grey lives off its mood. The texts are not translated word for word, but so that they are creepy in German."
+    "Ghost Grey lives off its mood. The texts are not translated word for word. They have to be creepy in German too."
    ]
   },
   "de": {
    "state": "Erste deutsche Fassung, im Test",
-   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Die erste deutsche Fassung der Version 1.0.5 ist gelesen und wird gespielt.",
+   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Die erste deutsche Fassung der Version 1.0.5 ist gegengelesen und wird gespielt.",
    "alt": "Deutsches Titelbild unseres Teststands von Pokémon Ghost Grey Version",
    "q": "Gibt es Pokémon Ghost Grey auf Deutsch?",
    "more": [
@@ -240,12 +240,12 @@
   "image": "elysium_de.png",
   "en": {
    "state": "First draft done, being revised",
-   "text": "A girl from the island of Crysta wants to become Champion and runs into something much older. New regions, a lot of story and a lot of jokes, in two parts. Both parts of version 2.5 have a first German draft, now we work on tone and jokes.",
+   "text": "A girl from the island of Crysta wants to become Champion and runs into something much older. New regions, a lot of story and a lot of jokes, in two parts. Both parts of version 2.5 have a first German draft. Now we are working on tone and jokes.",
    "alt": "German title screen of our test build of Pokémon Elysium",
    "q": "Is there a German version of Pokémon Elysium?",
    "more": [
     "Not for download yet. Both parts have a first draft, about 17,000 texts together. We have started playing part A.",
-    "Elysium is full of puns and references. Most of them cannot be translated, they have to be invented again in German. That takes time."
+    "Elysium is full of puns and references. Most of them cannot be translated. They have to be invented again in German. That takes time."
    ]
   },
   "de": {
@@ -255,7 +255,7 @@
    "q": "Gibt es Pokémon Elysium auf Deutsch?",
    "more": [
     "Noch nicht zum Herunterladen. Beide Teile sind roh übersetzt, zusammen rund 17.000 Texte. Teil A ist angespielt.",
-    "Elysium steckt voller Wortspiele und Anspielungen. Die kann man selten übersetzen, man muss sie auf Deutsch neu erfinden. Das dauert."
+    "Elysium steckt voller Wortspiele und Anspielungen. Die meisten kann man nicht übersetzen, man muss sie auf Deutsch neu erfinden. Das dauert."
    ]
   },
   "links": [

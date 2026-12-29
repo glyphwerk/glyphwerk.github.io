@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwerk Patcher | Übersetzte ROM-Hacks im Browser patchen</title>
+<meta name="description" content="Spiel aussuchen, eigene ROM auswählen, fertig. Der Patcher läuft im Browser, auch am Handy, und hat immer die neueste Version.">
+<link rel="canonical" href="https://glyphwerk.github.io/de/patcher/">
+<link rel="alternate" hreflang="en" href="https://glyphwerk.github.io/patcher/"><link rel="alternate" hreflang="de" href="https://glyphwerk.github.io/de/patcher/">
+<meta property="og:type" content="website"><meta property="og:title" content="Glyphwerk Patcher | Übersetzte ROM-Hacks im Browser patchen"><meta property="og:description" content="Spiel aussuchen, eigene ROM auswählen, fertig. Der Patcher läuft im Browser, auch am Handy, und hat immer die neueste Version.">
+<meta property="og:url" content="https://glyphwerk.github.io/de/patcher/"><meta property="og:image" content="https://glyphwerk.github.io/assets/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script id="config" type="application/json">{"lang": "de", "root": "../../", "home": "../", "languages": {"de": "Deutsch"}, "games": {"unbound": {"accent": "#b79cff", "deep": "#1b1236", "name": "Pokémon Unbound", "short": "Unbound", "status": "ready"}, "radical-red": {"accent": "#ff6b6f", "deep": "#2b0c14", "name": "Pokémon Radical Red", "short": "Radical Red", "status": "beta"}}, "text": {"game": "Welches Spiel?", "lang": "Sprache", "edition": "Version", "newest": "neueste", "rom": "Deine ROM", "pick": "Datei auswählen", "drop": "oder hier ablegen (.gba oder .zip)", "needs": "Passend:", "or": " oder ", "go": "Patchen und speichern", "loading": "Die neuesten Versionen werden geladen …", "failed": "Die Patch-Liste wurde nicht geladen. Bitte lade die Seite neu.", "checking": "Deine Datei wird geprüft …", "fits": "Passt: {base}.", "working": "Wird gepatcht …", "done": "Fertig. {file} ist gespeichert, die Prüfsumme stimmt. Viel Spaß!", "again": "Noch einmal speichern", "already": "Das ist schon {game} {version}, fertig übersetzt. Du musst nichts patchen, spiel einfach los.", "other": "Diese Datei gehört zu {game}. Wähle oben dieses Spiel aus.", "rev1": "Das ist FireRed (USA) 1.1. Der Patch braucht Version 1.0.", "leaf": "Das ist die Blattgrüne Edition. Der Patch braucht {base}.", "local": "Das ist FireRed in einer anderen Sprache, zum Beispiel die Feuerrote Edition. Der Patch braucht die englische Fassung: {base}.", "changed": "Das ist eine veränderte oder ältere Fassung des Spiels. Bitte nimm eine frische Kopie: {base}.", "nogba": "Diese Datei passt nicht. Bitte wähle {base}.", "nozip": "In diesem Archiv steckt keine .gba-Datei.", "packed": "Bitte entpacke das Archiv zuerst und wähle dann die .gba-Datei.", "broken": "Das hat nicht geklappt, die Prüfsumme stimmt nicht. Es wurde nichts gespeichert. Bitte versuch es noch einmal.", "net": "Der Patch konnte nicht geladen werden. Bitte prüfe deine Verbindung und versuch es noch einmal.", "beta": "Das ist eine Beta. Wir haben sie noch nicht bis zum Ende gespielt, also schick uns bitte Bilder von allem, was dir auffällt.", "about": "Mehr zur Übersetzung", "notes": "Was ist neu?", "own": "Unbound auf dem 3DS? Dabei hilft der eigene Unbound-Patcher"}}</script>
+<script defer src="../../patcher/patcher.js"></script>
+</head>
+<body class="patcher">
+<header><div class="wrap bar">
+ <a class="brand" href="../"><img src="../../assets/logo.svg" width="40" height="40" alt="">Glyphwerk</a>
+ <nav><a href="../#hacks">Alle Hacks</a><a href="https://discord.gg/f57UWx5xPc">Discord</a><a href="../../patcher/" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main class="stage"><div class="wrap">
+<h1>Patch dein Spiel</h1><p class="note">Such dir ein Spiel aus, wähle deine eigene ROM und speichere die übersetzte Fassung. Alles passiert in deinem Browser, auch am Handy. Deine Datei verlässt dein Gerät nicht.</p>
+<form onsubmit="return false">
+<fieldset id="games"><legend>Welches Spiel?</legend><div class="games"><label class="game" style="--accent:#b79cff"><input type="radio" name="game" value="unbound" checked><img src="../../assets/unbound.png" width="240" height="160" alt=""><span>Pokémon Unbound</span></label><label class="game" style="--accent:#ff6b6f"><input type="radio" name="game" value="radical-red"><img src="../../assets/radical_red.png" width="240" height="160" alt=""><span>Pokémon Radical Red</span></label></div></fieldset>
+<div class="pick">
+ <fieldset><legend>Sprache</legend><div class="chips" id="langs"></div></fieldset>
+ <fieldset><legend>Version</legend><div class="chips" id="versions"></div></fieldset>
+</div>
+<p class="beta" id="beta" hidden>Das ist eine Beta. Wir haben sie noch nicht bis zum Ende gespielt, also schick uns bitte Bilder von allem, was dir auffällt.</p>
+<h2 class="step">Deine ROM</h2>
+<label class="drop" id="drop"><input type="file" id="file" accept=".gba,.zip,.bin,application/octet-stream,application/zip"><strong>Datei auswählen</strong><span id="name">oder hier ablegen (.gba oder .zip)</span></label>
+<p class="needs" id="needs"></p>
+<p class="status" id="status" role="status"></p>
+<button class="btn" id="go" type="button" disabled>Patchen und speichern</button>
+</form>
+<p class="links"><a class="link" id="about" href="../">Mehr zur Übersetzung</a><a class="link" id="notes" href="https://github.com/glyphwerk">Was ist neu?</a><a class="link" id="own" href="https://patch.pokemonunboundde.studio/patcher/" hidden>Unbound auf dem 3DS? Dabei hilft der eigene Unbound-Patcher</a></p>
+<section class="answer"><h2>Hier gibt es keine ROMs</h2><p>Wir bieten nur Patches an. Du brauchst deine eigene Kopie des Spiels, und wir können dir nicht sagen, wo du eine bekommst.</p></section>
+</div></main>
+<footer><div class="wrap"><p>Inoffizielles Fanprojekt ohne Verbindung zu Nintendo, Game Freak oder The Pokémon Company. Wir teilen nur Patches, nie ROMs. Die Hacks gehören denen, die sie gemacht haben.</p><p>Unsere Übersetzungen sind KI-gestützt und im Spiel geprüft.</p></div></footer>
+</body>
+</html>

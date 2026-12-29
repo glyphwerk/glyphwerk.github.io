@@ -74,9 +74,14 @@
   },
   "links": [
    {
+    "url": "patcher/#radical-red",
+    "en": "Patch in the browser",
+    "de": "Im Browser patchen"
+   },
+   {
     "url": "https://github.com/glyphwerk/radical-red-de/releases/latest",
-    "en": "Download the patch",
-    "de": "Patch herunterladen"
+    "en": "Patch file",
+    "de": "Patch-Datei"
    },
    {
     "url": "https://github.com/glyphwerk/radical-red-de/issues/new/choose",

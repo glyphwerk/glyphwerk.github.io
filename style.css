@@ -100,3 +100,36 @@ footer p+p{margin-top:8px}
 .shots>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
 .shots img{width:100%;height:auto;border-radius:6px;image-rendering:pixelated}
 .shots figcaption{margin-top:8px}
+.patcher{--accent:var(--coral);--stage:var(--deep)}
+.stage{background:radial-gradient(circle at 85% 0,color-mix(in srgb,var(--accent) 26%,transparent),transparent 46%),var(--stage);border-block:1px solid var(--line);padding:clamp(40px,6vw,80px) 0;transition:background .3s}
+.stage h1{margin-bottom:14px}
+.stage form{margin-top:44px;max-width:860px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.step{font:700 24px/1.2 Outfit,Arial,sans-serif;letter-spacing:-.02em;padding:0;margin-bottom:16px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:20px}
+.game{position:relative;cursor:pointer;border-radius:10px;overflow:hidden;border:3px solid var(--line);background:var(--deep)}
+.game img{width:100%;image-rendering:pixelated;opacity:.6}
+.game span{display:block;padding:12px 16px;font-weight:650}
+.game input,.chips input,.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.game:hover img,.game:has(:checked) img{opacity:1}
+.game:has(:checked){border-color:var(--accent)}
+.game:has(:focus-visible),.chips label:has(:focus-visible),.drop:has(:focus-visible),.stage button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:32px 56px;margin:36px 0 0}
+.pick legend{font-size:18px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;cursor:pointer;border:2px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:600}
+.chips label:has(:checked){border-color:var(--accent);background:#ffffff12}
+.beta{margin-top:24px;padding-left:16px;border-left:4px solid var(--accent);max-width:44em}
+.stage .step{margin-top:44px}
+.drop{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;cursor:pointer;border:2px dashed var(--soft);border-radius:10px;padding:28px 24px;background:#ffffff0a}
+.drop:hover,.drop.over{border-color:var(--accent);background:#ffffff14}
+.drop strong{color:var(--accent);font-size:20px}
+.drop span{color:var(--soft);overflow-wrap:anywhere}
+.needs{color:var(--soft);margin-top:12px}
+.status{min-height:1.6em;margin:18px 0;font-weight:650}
+.status.good{color:#8fe3b5}
+.status.bad{color:#ffd08a}
+.stage button{border:0;cursor:pointer;background:var(--accent);font-size:18px}
+.stage button:disabled{background:var(--line);color:var(--soft);cursor:default}
+.stage .answer{padding:56px 0 0}
+.stage .answer h2{font-size:26px}

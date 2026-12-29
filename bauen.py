@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 HACKS = json.loads((ROOT / "hacks.json").read_text(encoding="utf-8"))
 TEXTS = json.loads((ROOT / "texts.json").read_text(encoding="utf-8"))
+PATCHER = json.loads((ROOT / "patcher.json").read_text(encoding="utf-8"))
 SITE = "https://glyphwerk.github.io/"
 e = html.escape
 
@@ -51,7 +52,7 @@ fetch('https://patch.pokemonunboundde.studio/patcher/release.json').then(r=>r.js
 
 def hack(h, t, lang, up):
     d = h[lang]
-    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] != "work" else "link", e(l["url"]), e(l[lang]))
+    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] != "work" else "link", e(patch_link(l["url"], lang)), e(l[lang]))
                     for i, l in enumerate(h["links"]))
     pic = '<img src="{}assets/{}" width="240" height="160" alt="{}">'.format(up, h["image"], e(d["alt"])) if h["image"] else '<div class="nopic" aria-hidden="true">{}</div>'.format(e(h["short"]))
     facts = "".join("<div><dt>{}</dt><dd>{}</dd></div>".format(e(a), e(b)) for a, b in (
@@ -102,7 +103,7 @@ def page(lang):
 <a class="skip" href="#hacks">{skip}</a>
 <header><div class="wrap bar">
  <a class="brand" href="{home}"><img src="{up}assets/logo.svg" width="40" height="40" alt="">Glyphwerk</a>
- <nav><a href="#hacks">{nav_hacks}</a><a href="#way">{nav_how}</a><a href="#roadmap">{nav_map}</a><a href="#languages">{nav_lang}</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
+ <nav><a href="#hacks">{nav_hacks}</a><a href="patcher/">Patcher</a><a href="#way">{nav_how}</a><a href="#roadmap">{nav_map}</a><a href="#languages">{nav_lang}</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -149,7 +150,7 @@ def hack_page(h, lang):
     d, t, ui, up = h[lang], TEXTS[lang], UI[lang], "../" if lang == "en" else "../../"
     path = "{}{}/".format("" if lang == "en" else "de/", h["id"])
     title, desc = ui[1].format(h["name"]), " ".join((d["state"] + ".", d["more"][0]))[:300]
-    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] != "work" else "link", e(l["url"]), e(l[lang])) for i, l in enumerate(h["links"]))
+    links = "".join('<a class="{}" href="{}">{}</a>'.format("btn" if i == 0 and h["status"] != "work" else "link", e(patch_link(l["url"], lang)), e(l[lang])) for i, l in enumerate(h["links"]))
     data = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
         {"@type": "Question", "name": d["q"], "acceptedAnswer": {"@type": "Answer", "text": " ".join(d["more"])}}]}
     return """<!DOCTYPE html>
@@ -169,7 +170,7 @@ def hack_page(h, lang):
 <body>
 <header><div class="wrap bar">
  <a class="brand" href="../"><img src="{up}assets/logo.svg" width="40" height="40" alt="">Glyphwerk</a>
- <nav><a href="../#hacks">{all}</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
+ <nav><a href="../#hacks">{all}</a><a href="../patcher/">Patcher</a><a href="https://github.com/glyphwerk/glyphwerk">GitHub</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
 </div></header>
 <main class="wrap single">
 <article class="hack {status}">
@@ -199,10 +200,79 @@ def hack_page(h, lang):
            legal=e(t["legal"]), ai=e(t["ai"]), script=SCRIPT if h["status"] == "ready" else "")
 
 
+def patch_link(url, lang):
+    """"patcher/#unbound" in hacks.json means the patcher page in the language of the visitor."""
+    return SITE + ("" if lang == "en" else "de/") + url if url.startswith("patcher/") else url
+
+
+def patcher_page(lang):
+    """One patcher for every released translation. patches_holen.py fetches the newest patches when the site is published."""
+    t, p, up = TEXTS[lang], PATCHER["text"][lang], "../" if lang == "en" else "../../"
+    path = "patcher/" if lang == "en" else "de/patcher/"
+    by_id = {h["id"]: h for h in HACKS}
+    games = "".join("""<label class="game" style="--accent:{accent}"><input type="radio" name="game" value="{id}"{on}><img src="{up}assets/{image}" width="240" height="160" alt=""><span>{name}</span></label>""".format(
+        accent=g["accent"], id=g["id"], on=" checked" if i == 0 else "", up=up, image=by_id[g["id"]]["image"], name=e(by_id[g["id"]]["name"]))
+        for i, g in enumerate(PATCHER["games"]))
+    config = {"lang": lang, "root": up, "home": "../", "languages": PATCHER["languages"],
+              "games": {g["id"]: {"accent": g["accent"], "deep": g["deep"], "name": by_id[g["id"]]["name"], "short": by_id[g["id"]]["short"],
+                                  "status": by_id[g["id"]]["status"]} for g in PATCHER["games"]},
+              "text": {k: p[k] for k in p if k not in ("title", "desc", "h1", "lead", "legal_h", "legal_p")}}
+    return """<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{site}{path}">
+<link rel="alternate" hreflang="en" href="{site}patcher/"><link rel="alternate" hreflang="de" href="{site}de/patcher/">
+<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{site}{path}"><meta property="og:image" content="{site}assets/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{up}style.css">
+<script id="config" type="application/json">{config}</script>
+<script defer src="{up}patcher/patcher.js"></script>
+</head>
+<body class="patcher">
+<header><div class="wrap bar">
+ <a class="brand" href="../"><img src="{up}assets/logo.svg" width="40" height="40" alt="">Glyphwerk</a>
+ <nav><a href="../#hacks">{all}</a><a href="https://discord.gg/f57UWx5xPc">Discord</a><a href="{other}" lang="{olang}" hreflang="{olang}">{oname}</a></nav>
+</div></header>
+<main class="stage"><div class="wrap">
+<h1>{h1}</h1><p class="note">{lead}</p>
+<form onsubmit="return false">
+<fieldset id="games"><legend>{game}</legend><div class="games">{games}</div></fieldset>
+<div class="pick">
+ <fieldset><legend>{l_lang}</legend><div class="chips" id="langs"></div></fieldset>
+ <fieldset><legend>{l_edition}</legend><div class="chips" id="versions"></div></fieldset>
+</div>
+<p class="beta" id="beta" hidden>{beta}</p>
+<h2 class="step">{l_rom}</h2>
+<label class="drop" id="drop"><input type="file" id="file" accept=".gba,.zip,.bin,application/octet-stream,application/zip"><strong>{pick}</strong><span id="name">{drop}</span></label>
+<p class="needs" id="needs"></p>
+<p class="status" id="status" role="status"></p>
+<button class="btn" id="go" type="button" disabled>{go}</button>
+</form>
+<p class="links"><a class="link" id="about" href="../">{about}</a><a class="link" id="notes" href="https://github.com/glyphwerk">{notes}</a><a class="link" id="own" href="https://patch.pokemonunboundde.studio/patcher/" hidden>{own}</a></p>
+<section class="answer"><h2>{legal_h}</h2><p>{legal_p}</p></section>
+</div></main>
+<footer><div class="wrap"><p>{legal}</p><p>{ai}</p></div></footer>
+</body>
+</html>
+""".format(lang=lang, title=e(p["title"]), desc=e(p["desc"]), site=SITE, path=path, up=up,
+           config=json.dumps(config, ensure_ascii=False).replace("<", "\\u003c"), all=e(UI[lang][0]),
+           other="{}{}patcher/".format(up, "de/" if lang == "en" else ""), olang="de" if lang == "en" else "en",
+           oname="Deutsch" if lang == "en" else "English", h1=e(p["h1"]), lead=e(p["lead"]), game=e(p["game"]), games=games,
+           l_lang=e(p["lang"]), l_edition=e(p["edition"]), beta=e(p["beta"]), l_rom=e(p["rom"]), pick=e(p["pick"]), drop=e(p["drop"]),
+           go=e(p["go"]), about=e(p["about"]), notes=e(p["notes"]), own=e(p["own"]), legal_h=e(p["legal_h"]), legal_p=e(p["legal_p"]),
+           legal=e(t["legal"]), ai=e(t["ai"]))
+
+
 def outputs():
     yield ROOT / "index.html", page("en")
     yield ROOT / "de" / "index.html", page("de")
-    urls = ["", "de/"]
+    yield ROOT / "patcher" / "index.html", patcher_page("en")
+    yield ROOT / "de" / "patcher" / "index.html", patcher_page("de")
+    urls = ["", "de/", "patcher/", "de/patcher/"]
     for h in HACKS:
         yield ROOT / h["id"] / "index.html", hack_page(h, "en")
         yield ROOT / "de" / h["id"] / "index.html", hack_page(h, "de")
@@ -221,7 +291,7 @@ def main():
                 print("out of date:", path.relative_to(ROOT).as_posix())
                 old = 1
         else:
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(new)
             print("written", path.relative_to(ROOT).as_posix(), len(new))
     return old

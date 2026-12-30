@@ -193,40 +193,54 @@
   "id": "ghost-grey",
   "name": "Pokémon Ghost Grey Version",
   "short": "Ghost Grey",
-  "status": "work",
+  "status": "beta",
   "base": "FireRed",
   "by": "Joey Zeed",
   "image": "ghost_grey_de.png",
   "en": {
-   "state": "First German version, being tested",
-   "text": "Kanto in the year 2049, told as a horror story, for mature players. A player from our community suggested it. The first German version of 1.0.5 has been read and is being played.",
-   "alt": "German title screen of our test build of Pokémon Ghost Grey Version",
+   "state": "German beta, version DE v0.9",
+   "text": "Kanto in the year 2049, told as a horror story, for mature players. A player from our community suggested it. The German beta for 1.0.5 is out. Test runs reached the fourth badge. Everything after that is translated, and we need your eyes on it.",
+   "alt": "German title screen of Pokémon Ghost Grey Version, version DE v0.9",
    "q": "Is there a German version of Pokémon Ghost Grey?",
    "more": [
-    "Not for download yet. The story is fully translated, and our test build has been played up to the first badge.",
-    "Ghost Grey lives off its mood. The texts are not translated word for word. They have to be creepy in German too."
+    "Yes, as a beta since 30 December 2026, for Ghost Grey 1.0.5. The story, the menus, the battle texts and the Pokédex are translated.",
+    "Ghost Grey lives off its mood. The texts are not translated word for word. They have to be creepy in German too. It deals with death and violence, and the language is rough, so it is not for children.",
+    "Our test runs saw the game up to the fourth badge without a crash, with help in hard places. From Fuchsia City on, everything is translated and proofread but not yet played. We have not tried link battles and trades.",
+    "You need your own ROM of Pokémon FireRed (USA, Europe) 1.0 or of the English Ghost Grey 1.0.5."
    ]
   },
   "de": {
-   "state": "Erste deutsche Fassung, im Test",
-   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Die erste deutsche Fassung der Version 1.0.5 ist gegengelesen und wird gespielt.",
-   "alt": "Deutsches Titelbild unseres Teststands von Pokémon Ghost Grey Version",
+   "state": "Deutsche Beta, Version DE v0.9",
+   "text": "Kanto im Jahr 2049, erzählt als Horrorgeschichte und nichts für Kinder. Der Vorschlag kam aus unserer Community. Die deutsche Beta für 1.0.5 ist da. Testläufe kamen bis zum vierten Orden. Alles danach ist übersetzt, und da brauchen wir deine Augen.",
+   "alt": "Deutsches Titelbild von Pokémon Ghost Grey Version, Version DE v0.9",
    "q": "Gibt es Pokémon Ghost Grey auf Deutsch?",
    "more": [
-    "Noch nicht zum Herunterladen. Die Geschichte ist komplett übersetzt, und unser Teststand ist bis zum ersten Orden gespielt.",
-    "Ghost Grey lebt von seiner Stimmung. Die Texte sind deshalb nicht Wort für Wort übersetzt, sondern so, dass sie auf Deutsch gruselig sind."
+    "Ja, seit dem 30. Dezember 2026 als Beta, für Ghost Grey 1.0.5. Übersetzt sind die Geschichte, die Menüs, die Kampftexte und der Pokédex.",
+    "Ghost Grey lebt von seiner Stimmung. Die Texte sind deshalb nicht Wort für Wort übersetzt, sondern so, dass sie auf Deutsch gruselig sind. Es geht um Tod und Gewalt, und die Sprache ist derb. Für Kinder ist das nichts.",
+    "In Testläufen haben wir das Spiel bis zum vierten Orden gesehen, ohne Absturz, an schweren Stellen mit Hilfe. Ab Fuchsania City ist alles übersetzt und gegengelesen, aber noch nicht gespielt. Kämpfen und Tauschen mit Linkkabel haben wir noch nicht probiert.",
+    "Du brauchst eine eigene ROM von Pokémon FireRed (USA, Europe) 1.0 oder vom englischen Ghost Grey 1.0.5. Die deutsche Feuerrote Edition passt nicht."
    ]
   },
   "links": [
    {
+    "url": "patcher/#ghost-grey",
+    "en": "Patch in the browser",
+    "de": "Im Browser patchen"
+   },
+   {
+    "url": "https://github.com/glyphwerk/ghost-grey-de/releases/latest",
+    "en": "Patch file",
+    "de": "Patch-Datei"
+   },
+   {
+    "url": "https://github.com/glyphwerk/ghost-grey-de/issues/new/choose",
+    "en": "Report a mistake",
+    "de": "Fehler melden"
+   },
+   {
     "url": "https://www.hackdex.app/hack/pokemon-ghost-grey-version",
     "en": "The original game",
     "de": "Zum Originalspiel"
-   },
-   {
-    "url": "https://discord.gg/f57UWx5xPc",
-    "en": "Join in on Discord",
-    "de": "Auf Discord mitmachen"
    }
   ]
  },

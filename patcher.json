@@ -46,20 +46,6 @@
       ]}
     ]
    }
-  },
-  {
-   "id": "ghost-grey",
-   "accent": "#d8d8d8",
-   "deep": "#161616",
-   "languages": {
-    "de": [
-     {"repo": "glyphwerk/ghost-grey-de", "tag": "de-v", "of": "1.0.5", "current": true,
-      "assets": [
-       {"pattern": "_von_firered_usa\\.bps$", "en": "Pokémon FireRed (USA) 1.0", "de": "Pokémon FireRed (USA) 1.0"},
-       {"pattern": "_von_ghost_grey_en\\.bps$", "en": "Ghost Grey 1.0.5 in English", "de": "Ghost Grey 1.0.5 auf Englisch"}
-      ]}
-    ]
-   }
   }
  ],
  "languages": {"de": "Deutsch"},
